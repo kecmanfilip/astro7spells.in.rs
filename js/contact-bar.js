@@ -11,7 +11,7 @@
   style.textContent = [
     '#a7-contact-bar{display:none}',
     '@media (max-width: 768px){',
-    '  #a7-contact-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9000;',
+    '  #a7-contact-bar{display:flex;position:fixed;left:0;right:0;top:auto;bottom:0;height:auto;z-index:9000;',
     '    gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));',
     '    background:var(--surface,#fff);border-top:1px solid var(--border,#e5e2ef);',
     '    box-shadow:0 -4px 20px rgba(0,0,0,.08);font-family:var(--font,inherit)}',
@@ -27,7 +27,8 @@
 
   function build() {
     if (document.getElementById('a7-contact-bar')) return;
-    var bar = document.createElement('nav');
+    var bar = document.createElement('div');
+    bar.setAttribute('role', 'navigation');
     bar.id = 'a7-contact-bar';
     bar.setAttribute('aria-label', 'Brz kontakt sa astrologom');
     bar.innerHTML =
