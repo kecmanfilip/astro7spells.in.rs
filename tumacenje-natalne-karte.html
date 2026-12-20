@@ -27,6 +27,23 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "Service",
+      "name": "Tumačenje natalne karte telefonom",
+      "serviceType": "Astrološko tumačenje natalne karte",
+      "description": "Tumačenje natalne karte telefonskim razgovorom na srpskom jeziku, 30 do 60 minuta, sa astrologom koji se ovim bavi oko 30 godina.",
+      "url": "https://astro7spell.in.rs/tumacenje-natalne-karte.html",
+      "areaServed": { "@type": "Country", "name": "Srbija" },
+      "availableChannel": { "@type": "ServiceChannel", "servicePhone": { "@type": "ContactPoint", "telephone": "+381692510747", "contactType": "zakazivanje", "availableLanguage": "sr" } },
+      "provider": { "@type": "ProfessionalService", "name": "Astro7Spells", "url": "https://astro7spell.in.rs/", "telephone": "+381692510747", "priceRange": "1.950 - 7.950 RSD" },
+      "offers": [
+        { "@type": "Offer", "name": "Uvodno tumačenje (30 min)", "price": "1950", "priceCurrency": "RSD", "url": "https://astro7spell.in.rs/cenovnik.html" },
+        { "@type": "Offer", "name": "Tranziti + prognoza (30 min)", "price": "2250", "priceCurrency": "RSD", "url": "https://astro7spell.in.rs/cenovnik.html" },
+        { "@type": "Offer", "name": "Uporedni horoskop (45 min)", "price": "2950", "priceCurrency": "RSD", "url": "https://astro7spell.in.rs/cenovnik.html" },
+        { "@type": "Offer", "name": "Kompletna natalna karta (60 min)", "price": "3950", "priceCurrency": "RSD", "url": "https://astro7spell.in.rs/cenovnik.html" },
+        { "@type": "Offer", "name": "Premium paket (3 poziva)", "price": "7950", "priceCurrency": "RSD", "url": "https://astro7spell.in.rs/cenovnik.html" }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -189,6 +206,7 @@
   </footer>
 
   <script src="/js/analytics.js"></script>
+  <script src="/js/contact-bar.js"></script>
   <script src="/js/cookie-consent.js"></script>
 </body>
 </html>
