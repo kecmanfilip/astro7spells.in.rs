@@ -27,6 +27,15 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "Person",
+      "@id": "https://astro7spell.in.rs/#astrolog",
+      "name": "Snežana",
+      "jobTitle": "Astrolog",
+      "description": "Astrolog koji se astrologijom bavi oko 30 godina i tumači natalne karte telefonom na srpskom jeziku.",
+      "worksFor": { "@id": "https://astro7spell.in.rs/#business" },
+      "knowsLanguage": "sr"
+    },
+    {
       "@type": "Service",
       "name": "Tumačenje natalne karte telefonom",
       "serviceType": "Astrološko tumačenje natalne karte",
@@ -34,7 +43,7 @@
       "url": "https://astro7spell.in.rs/tumacenje-natalne-karte.html",
       "areaServed": { "@type": "Country", "name": "Srbija" },
       "availableChannel": { "@type": "ServiceChannel", "servicePhone": { "@type": "ContactPoint", "telephone": "+381692510747", "contactType": "zakazivanje", "availableLanguage": "sr" } },
-      "provider": { "@type": "ProfessionalService", "name": "Astro7Spells", "url": "https://astro7spell.in.rs/", "telephone": "+381692510747", "priceRange": "1.950 - 7.950 RSD" },
+      "provider": { "@type": "ProfessionalService", "@id": "https://astro7spell.in.rs/#business", "name": "Astro7Spells", "employee": { "@id": "https://astro7spell.in.rs/#astrolog" }, "url": "https://astro7spell.in.rs/", "telephone": "+381692510747", "priceRange": "1.950 - 7.950 RSD" },
       "offers": [
         { "@type": "Offer", "name": "Uvodno tumačenje (30 min)", "price": "1950", "priceCurrency": "RSD", "url": "https://astro7spell.in.rs/cenovnik.html" },
         { "@type": "Offer", "name": "Tranziti + prognoza (30 min)", "price": "2250", "priceCurrency": "RSD", "url": "https://astro7spell.in.rs/cenovnik.html" },
@@ -124,6 +133,14 @@
           <a href="kontakt.html?paket=Uvodno+tumačenje+(30+min)" class="btn btn-primary">Zakaži tumačenje</a>
           <a href="kalkulator.html" class="btn btn-secondary">Prvo izračunaj kartu besplatno</a>
         </div>
+      </div>
+    </section>
+
+    <section id="o-astrologu" style="background: linear-gradient(180deg, rgba(124,58,237,0.05), rgba(124,58,237,0.02)); padding: 56px 0;">
+      <div class="container" style="max-width: 720px; text-align: center;">
+        <svg class="astro-wheel" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Ilustracija natalne karte" fill="none" stroke="#7c3aed" stroke-width="1.5" style="display:block;margin:0 auto 16px"><circle cx="60" cy="60" r="56"/><circle cx="60" cy="60" r="46" opacity=".5"/><circle cx="60" cy="60" r="34"/><line x1="94.0" y1="60.0" x2="116.0" y2="60.0"/><line x1="89.4" y1="77.0" x2="108.5" y2="88.0"/><line x1="77.0" y1="89.4" x2="88.0" y2="108.5"/><line x1="60.0" y1="94.0" x2="60.0" y2="116.0"/><line x1="43.0" y1="89.4" x2="32.0" y2="108.5"/><line x1="30.6" y1="77.0" x2="11.5" y2="88.0"/><line x1="26.0" y1="60.0" x2="4.0" y2="60.0"/><line x1="30.6" y1="43.0" x2="11.5" y2="32.0"/><line x1="43.0" y1="30.6" x2="32.0" y2="11.5"/><line x1="60.0" y1="26.0" x2="60.0" y2="4.0"/><line x1="77.0" y1="30.6" x2="88.0" y2="11.5"/><line x1="89.4" y1="43.0" x2="108.5" y2="32.0"/><path d="M60 26 L90 77 L30 77 Z" stroke="#dc2626" opacity=".55"/><line x1="26" y1="60" x2="94" y2="60" stroke="#0891b2" opacity=".55"/></svg>
+        <h2 class="section-title">O astrologu</h2>
+        <p style="line-height: 1.8; color: var(--text-muted);">Tumačenja radi astrolog Snežana, koja se astrologijom bavi oko 30 godina. Razgovor je telefonom, na srpskom, i ide tvojim tempom: Snežana prolazi kroz tvoju kartu i odgovara na pitanja koja te zanimaju.</p>
       </div>
     </section>
 

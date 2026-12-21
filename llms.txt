@@ -5,6 +5,10 @@
 
 Astro7Spells je srpski sajt za besplatno izračunavanje natalne karte i personalizovano astrološko tumačenje putem telefonskih poziva. Nudimo precizan online kalkulator natalne karte (Swiss Ephemeris) i tumačenja sa profesionalnim astrologom - od 1.950 RSD.
 
+## Astrolog
+
+Tumačenja radi astrolog Snežana, koja se astrologijom bavi oko 30 godina. Razgovor je telefonom, na srpskom jeziku.
+
 ## Core pages
 
 - / - Početna stranica sa besplatnim kalkulatorom natalne karte i cenovnikom usluga
