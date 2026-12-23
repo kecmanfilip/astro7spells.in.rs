@@ -36,7 +36,7 @@
     .v-row { display: grid; grid-template-columns: 14mm 1fr; font-size: 11pt; margin-bottom: 2mm; }
     .v-row b { color: var(--muted); font-weight: 600; }
     .v-row span { border-bottom: 1px solid #e9e3fb; padding-bottom: 1mm; font-weight: 600; }
-    .v-note { font-style: italic; font-size: 10.5pt; color: #4b4560; margin-top: 3mm; min-height: 10mm; }
+    .v-note { font-style: italic; font-size: 10.5pt; color: #4b4560; margin-top: 3mm; min-height: 10mm; flex: 1 1 auto; }
     .v-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 6mm; }
     .v-code { font-family: ui-monospace, Menlo, monospace; font-weight: 700; font-size: 13pt; letter-spacing: 1px; border: 1.5px dashed var(--accent); border-radius: 3mm; padding: 2mm 4mm; color: var(--accent); white-space: nowrap; }
     .v-code small { display: block; font-family: 'Inter', sans-serif; font-size: 7pt; letter-spacing: 1px; color: var(--muted); text-transform: uppercase; font-weight: 600; }
@@ -94,7 +94,7 @@
       <div class="v-note" id="v-note"></div>
       <div class="v-foot">
         <div class="v-code"><small>Kod vaučera</small><span id="v-code"></span></div>
-        <div class="v-how">Pozovi ili pošalji poruku (Viber, WhatsApp) na <strong>069 251 07 47</strong>, navedi kod i pošalji datum, vreme i mesto rođenja.<br>Važi do <strong id="v-until"></strong>.</div>
+        <div class="v-how">Pozovi ili pošalji poruku (Viber, WhatsApp) na <strong>069 251 07 47</strong>, navedi kod i pošalji datum, vreme i mesto rođenja.<br>Važi do <strong id="v-until"></strong></div>
       </div>
     </div>
   </div>
