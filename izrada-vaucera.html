@@ -22,6 +22,12 @@
     button { font: inherit; font-weight: 600; padding: 10px 18px; border-radius: 10px; border: 0; cursor: pointer; background: var(--red); color: #fff; }
     button.secondary { background: #ede9fe; color: var(--accent); }
 
+    .warn { color: #b45309; font-size: .85rem; margin-top: 10px; min-height: 1em; }
+    .paybox { display: grid; grid-template-columns: 220px 1fr; gap: 16px; margin-top: 12px; align-items: start; }
+    .qr { width: 220px; height: 220px; border: 1px solid #ede9fe; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: .8rem; text-align: center; padding: 8px; }
+    .qr img { width: 100%; height: auto; }
+    @media (max-width: 860px) { .paybox { grid-template-columns: 1fr; } }
+
     /* ===== Vaučer, A5 položeno ===== */
     .voucher { width: 210mm; height: 148mm; margin: 0 auto; background: #fff; position: relative; overflow: hidden; border-radius: 6mm; box-shadow: 0 12px 40px rgba(124,58,237,.18); display: grid; grid-template-columns: 74mm 1fr; }
     .v-side { background: linear-gradient(160deg, #4c1d95 0%, #7c3aed 55%, #0891b2 100%); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10mm 8mm; text-align: center; position: relative; }
@@ -56,17 +62,17 @@
 <body>
   <div class="tool">
     <h1>Izrada poklon vaučera</h1>
-    <p>Popuni podatke iz porudžbine, proveri vaučer ispod, pa klikni "Sačuvaj PDF" (u prozoru za štampu izaberi "Sačuvaj kao PDF"). Kod upiši u svoju evidenciju pre slanja.</p>
+    <p>1. Popuni podatke iz porudžbine. 2. U delu "Mejl za uplatu" kopiraj tekst i preuzmi IPS QR kod, pa ih pošalji kupcu. 3. Kad uplata stigne, klikni "Sačuvaj PDF" i pošalji vaučer. Kod upiši u svoju listu.</p>
     <div class="grid">
       <div><label for="f-za">Za (kome je poklon)</label><input id="f-za" value="Marija"></div>
       <div><label for="f-od">Od (ko poklanja)</label><input id="f-od" value="Ana i Marko"></div>
       <div class="full"><label for="f-pkg">Tumačenje</label>
         <select id="f-pkg">
-          <option>Uvodno tumačenje · 30 minuta telefonom</option>
-          <option>Tranziti + prognoza · 30 minuta telefonom</option>
-          <option>Uporedni horoskop · 45 minuta telefonom</option>
-          <option selected>Kompletna natalna karta · 60 minuta telefonom</option>
-          <option>Premium paket · 3 razgovora telefonom</option>
+          <option data-price="1950">Uvodno tumačenje · 30 minuta telefonom</option>
+          <option data-price="2250">Tranziti + prognoza · 30 minuta telefonom</option>
+          <option data-price="2950">Uporedni horoskop · 45 minuta telefonom</option>
+          <option data-price="3950" selected>Kompletna natalna karta · 60 minuta telefonom</option>
+          <option data-price="7950">Premium paket · 3 razgovora telefonom</option>
         </select>
       </div>
       <div class="full"><label for="f-note">Posveta (najviše 140 znakova)</label><textarea id="f-note" rows="2" maxlength="140">Srećna Nova godina! Neka ti zvezde budu naklonjene.</textarea></div>
@@ -76,6 +82,27 @@
     <div class="actions">
       <button type="button" class="secondary" id="newCode">Novi kod</button>
       <button type="button" id="print">Sačuvaj PDF</button>
+    </div>
+  </div>
+
+  <div class="tool" id="pay">
+    <h1>Mejl za uplatu</h1>
+    <p>Broj računa i ime primaoca se čuvaju samo u ovom pregledaču, ako uključiš "Zapamti". Ne idu na sajt. Pre prve upotrebe skeniraj QR kod svojom aplikacijom banke i proveri podatke.</p>
+    <div class="grid">
+      <div><label for="p-buyer">Ime kupca (za pozdrav u mejlu)</label><input id="p-buyer" value="Ana"></div>
+      <div><label for="p-sf">Šifra plaćanja</label><input id="p-sf" value="289" maxlength="3"></div>
+      <div><label for="p-acc">Broj računa primaoca</label><input id="p-acc" placeholder="npr. 160-0000000123456-78" autocomplete="off"></div>
+      <div><label for="p-name">Primalac (ime i mesto)</label><input id="p-name" placeholder="ime i prezime, mesto" autocomplete="off"></div>
+      <div class="full"><label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" id="p-remember" style="width:auto"> Zapamti račun i primaoca na ovom uređaju</label></div>
+    </div>
+    <div id="p-warn" class="warn"></div>
+    <div class="paybox">
+      <div id="p-qr" class="qr"></div>
+      <textarea id="p-mail" rows="16" readonly></textarea>
+    </div>
+    <div class="actions">
+      <button type="button" class="secondary" id="p-copy">Kopiraj tekst mejla</button>
+      <button type="button" class="secondary" id="p-dl">Preuzmi QR kod (PNG)</button>
     </div>
   </div>
 
@@ -99,6 +126,7 @@
     </div>
   </div>
 
+  <script src="js/qrcode.js"></script>
   <script>
     const ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     function code() {
@@ -127,6 +155,69 @@
     $('newCode').addEventListener('click', () => { $('f-code').value = code(); render(); });
     $('print').addEventListener('click', () => { document.title = 'Poklon vaucer ' + $('f-code').value; window.print(); });
     render();
+
+    // ===== Uplata: IPS QR (NBS standard) i tekst mejla =====
+    function accDigits(v) {
+      const parts = v.replace(/\s/g, '').split('-');
+      if (parts.length === 3) return parts[0].padStart(3, '0') + parts[1].padStart(13, '0') + parts[2].padStart(2, '0');
+      const d = v.replace(/\D/g, '');
+      return d.length === 18 ? d : '';
+    }
+    function accValid(d) {
+      if (!/^\d{18}$/.test(d)) return false;
+      return 98 - Number(BigInt(d.slice(0, 16)) * 100n % 97n) === Number(d.slice(16));
+    }
+    function accPretty(d) { return d.slice(0, 3) + '-' + d.slice(3, 16) + '-' + d.slice(16); }
+    function price() { const o = $('f-pkg').selectedOptions[0]; return Number(o.dataset.price); }
+    function rsd(n) { return n.toLocaleString('sr-RS').replace(/\s/g, '.'); }
+    function clip(t, n) { return t.length > n ? t.slice(0, n) : t; }
+    if (localStorage.getItem('a7_pay_acc')) { $('p-acc').value = localStorage.getItem('a7_pay_acc'); $('p-name').value = localStorage.getItem('a7_pay_name') || ''; $('p-remember').checked = true; }
+    let qrData = '';
+    function renderPay() {
+      const d = accDigits($('p-acc').value);
+      const name = clip($('p-name').value.trim(), 70);
+      const code = $('f-code').value.trim();
+      const purpose = clip('Poklon vaucer ' + code, 35);
+      const amount = price();
+      const pkg = $('f-pkg').value.split(' · ')[0];
+      let warn = '';
+      if (!d) warn = 'Upiši broj računa (18 cifara, ili u obliku 160-123456-78).';
+      else if (!accValid(d)) warn = 'Kontrolni broj računa se ne slaže. Proveri broj.';
+      else if (!name) warn = 'Upiši primaoca.';
+      $('p-warn').textContent = warn;
+      if ($('p-remember').checked) { localStorage.setItem('a7_pay_acc', $('p-acc').value); localStorage.setItem('a7_pay_name', $('p-name').value); }
+      else { localStorage.removeItem('a7_pay_acc'); localStorage.removeItem('a7_pay_name'); }
+      qrData = '';
+      if (!warn) {
+        qrData = ['K:PR', 'V:01', 'C:1', 'R:' + d, 'N:' + name, 'I:RSD' + amount + ',00', 'SF:' + ($('p-sf').value || '289'), 'S:' + purpose].join('|');
+        const qr = qrcode(0, 'M'); qr.addData(qrData); qr.make();
+        $('p-qr').innerHTML = qr.createImgTag(6, 12);
+      } else {
+        $('p-qr').textContent = 'QR kod se pojavi kad upišeš račun i primaoca.';
+      }
+      $('p-mail').value =
+        'Zdravo ' + ($('p-buyer').value.trim() || '') + ',\n\n' +
+        'hvala na porudžbini poklon vaučera za tumačenje: ' + pkg + '.\n\n' +
+        'Podaci za uplatu:\n' +
+        'Iznos: ' + rsd(amount) + ' RSD\n' +
+        'Primalac: ' + (name || '...') + '\n' +
+        'Račun: ' + (d ? accPretty(d) : '...') + '\n' +
+        'Svrha uplate: ' + purpose + '\n\n' +
+        'Najlakše je da u aplikaciji svoje banke izabereš plaćanje IPS QR kodom i skeniraš kod iz priloga, svi podaci se popune sami.\n\n' +
+        'Čim uplata stigne, šaljem ti vaučer kao PDF na ovaj mejl. Vaučer važi do ' + fmt($('f-until').value) + '\n\n' +
+        'Pozdrav,\nSnežana, Astro7Spells\n069 251 07 47';
+    }
+    document.querySelectorAll('input, select, textarea').forEach(el => el.addEventListener('input', renderPay));
+    $('p-remember').addEventListener('change', renderPay);
+    $('newCode').addEventListener('click', renderPay);
+    $('p-copy').addEventListener('click', () => { navigator.clipboard.writeText($('p-mail').value); $('p-copy').textContent = 'Kopirano'; setTimeout(() => $('p-copy').textContent = 'Kopiraj tekst mejla', 1500); });
+    $('p-dl').addEventListener('click', () => {
+      const img = $('p-qr').querySelector('img'); if (!img) return;
+      const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
+      c.getContext('2d').drawImage(img, 0, 0);
+      const a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = 'ips-qr-' + $('f-code').value + '.png'; a.click();
+    });
+    renderPay();
   </script>
 </body>
 </html>
