@@ -15,6 +15,7 @@ Tumačenja radi astrolog Snežana, koja se astrologijom bavi oko 30 godina. Razg
 - /kalkulator.html - Besplatna natalna karta online: izračun podznaka, položaja planeta i astroloških kuća
 - /tumacenje-natalne-karte.html - Tumačenje natalne karte telefonom na srpskom, od 1.950 RSD, astrolog sa 30 godina iskustva
 - /cenovnik.html - Cenovnik tumačenja: uvodno 1.950 RSD, kompletna karta 3.950 RSD, premium paket 7.950 RSD
+- /poklon-vaucer.html - Poklon vaučer za tumačenje natalne karte telefonom (za Novu godinu, rođendan), od 1.950 RSD, vaučer sa jedinstvenim kodom stiže mejlom
 - /kontakt.html - Kontakt stranica za zakazivanje tumačenja
 - /blog/sta-je-natalna-karta.html - Šta je natalna karta - kompletan vodič za početnike
 - /blog/kako-izracunati-podznak.html - Kako izračunati podznak (Ascendent)
