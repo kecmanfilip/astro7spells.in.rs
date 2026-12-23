@@ -233,18 +233,38 @@
             </div>
           </div>
 
-                    <div class="cta-box" id="top-cta" style="margin:24px 0;">
-            <h2>Šta tvoja karta zaista znači?</h2>
-            <p>Dobio si podatke. Astrolog sa 30 godina iskustva može da ti objasni šta oni znače za tvoj život, u razgovoru telefonom od 1.950 RSD.</p>
-            <div class="hero-btns" style="margin-top:8px;">
-              <a href="kontakt.html?paket=Uvodno+tumačenje+(30+min)&amp;iz=kalkulator" class="btn btn-primary" id="book-from-calc">Zakaži tumačenje ove karte</a>
-              <a href="cenovnik.html" class="btn btn-secondary">Pogledaj cene</a>
-            </div>
-          </div>
-
           <div class="result-section">
             <h3>📊 Vizuelna natalna karta</h3>
             <div id="chart-visual" style="margin: 16px 0;"></div>
+          </div>
+
+          <div class="offer-box" id="calc-offer">
+            <h2>Snežana ti ovu kartu tumači telefonom</h2>
+            <p class="offer-summary" id="offer-summary">Tvoja karta je spremna.</p>
+            <p>U uvodnom tumačenju objašnjava ti upravo ove tačke i vladara tvoje karte, i odgovara na jedno do dva tvoja pitanja. Snežana se astrologijom bavi oko 30 godina.</p>
+            <div class="offer-price">1.950 RSD · 30 minuta · razgovor telefonom</div>
+            <div class="offer-btns">
+              <a class="o-call" data-method="poziv" href="tel:+381692510747">📞 Pozovi 069 251 07 47</a>
+              <a class="o-viber" data-method="viber" id="offer-viber" href="viber://chat?number=%2B381692510747">Viber</a>
+              <a class="o-wa" data-method="whatsapp" id="offer-wa" href="https://wa.me/381692510747" target="_blank" rel="noopener">WhatsApp</a>
+            </div>
+            <a class="offer-form-link" data-method="forma" href="kontakt.html?paket=Uvodno+tumačenje+(30+min)&amp;iz=kalkulator" id="book-from-calc">Radije pišeš? Pošalji podatke preko forme</a>
+          </div>
+
+          <div class="podznak-box" id="podznak-box">
+            <h3>Kratko objašnjenje tvog podznaka <span id="podznak-asc"></span> na mejl</h3>
+            <p>Ostavi mejl i Snežana će ti poslati kratko objašnjenje tvog podznaka, besplatno.</p>
+            <form id="podznak-form">
+              <input type="checkbox" id="podznak-botcheck" style="display:none" tabindex="-1" autocomplete="off">
+              <div class="podznak-row">
+                <input type="email" id="podznak-email" required placeholder="tvoj@mejl.com" aria-label="Tvoj mejl">
+                <button type="submit" class="btn btn-primary" id="podznak-btn">Pošalji mi objašnjenje</button>
+              </div>
+              <label class="podznak-check"><input type="checkbox" id="podznak-remind"> Možete mi kasnije poslati i podsetnik za tumačenje karte.</label>
+              <p class="podznak-small">Uz mejl šaljemo i podatke o rođenju koje si uneo, da bi Snežana znala o kojoj karti je reč. Koristimo ih samo za ovaj odgovor. <a href="privacy-policy.html">Politika privatnosti</a></p>
+            </form>
+            <p id="podznak-ok" style="display:none;font-weight:600;color:#065f46;">Hvala! Snežana će ti poslati objašnjenje na mejl. Ako ga ne vidiš, proveri folder Promocije ili Spam.</p>
+            <p id="podznak-error" style="display:none;color:var(--accent-red);">Slanje nije uspelo. Pokušaj ponovo ili nas pozovi na 069 251 07 47.</p>
           </div>
 
           <div class="result-section">
@@ -293,7 +313,7 @@
           </details>
           <details class="faq-item">
             <summary>Da li se moji podaci čuvaju?</summary>
-            <p>Ne. Svi proračuni se vrše direktno u tvom browseru. Astro7Spells ne čuva tvoje podatke o rođenju na serveru. Nakon što zatvoriš stranicu, podaci nestaju.</p>
+            <p>Proračun se vrši direktno u tvom browseru i Astro7Spells ne čuva tvoje podatke o rođenju na serveru. Podatke šaljemo samo ako sam ostaviš mejl za objašnjenje podznaka ili zakažeš tumačenje, i to samo da bi ti Snežana odgovorila.</p>
           </details>
           <details class="faq-item">
             <summary>Koliko je tačan ovaj kalkulator u odnosu na astrologa?</summary>
@@ -422,8 +442,9 @@
       } catch (err) {}
     });
   </script>
-  <script src="/js/analytics.js"></script>
-  <script src="/js/contact-bar.js"></script>
-  <script src="/js/cookie-consent.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/contact-bar.js"></script>
+  <script src="js/calc-offer.js"></script>
+  <script src="js/cookie-consent.js"></script>
 </body>
 </html>
