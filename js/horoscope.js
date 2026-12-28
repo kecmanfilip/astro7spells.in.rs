@@ -22,7 +22,7 @@ const aspectMeaning = {
   opposition: 'vuku na dve strane i traže ravnotežu',
   trine: 'lako se slažu, prirodan dar',
   square: 'trenje koje tera na promenu',
-  sextile: 'prilika, ako je iskoristiš',
+  sextile: 'prilika ako je iskoristiš',
 };
 
 const houseTopics = ['ti i izgled', 'novac', 'komunikacija, braća i sestre', 'dom i porodica', 'ljubav i deca', 'posao i zdravlje',
