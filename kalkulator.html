@@ -9,7 +9,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-  <meta name="theme-color" content="#dc2626">
+  <meta name="theme-color" content="#17183f">
   <meta name="description" content="Besplatan kalkulator natalne karte: podznak, planete i 12 kuća. Swiss Ephemeris tačnost, bez registracije. Rezultat za 10 sekundi.">
   <meta name="keywords" content="besplatna natalna karta, kalkulator natalne karte, računanje podznaka, online natalna karta, podznak kalkulator, natalna karta srbija">
   <link rel="canonical" href="https://astro7spell.in.rs/kalkulator.html">
@@ -19,9 +19,8 @@
   <meta property="og:title" content="Besplatna Natalna Karta Online – Kalkulator na Srpskom">
   <meta property="og:description" content="Besplatan kalkulator natalne karte: podznak, planete i 12 kuća. Swiss Ephemeris tačnost, bez registracije. Rezultat za 10 sekundi.">
   <meta property="og:locale" content="sr_RS">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/gloock-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 
   <script type="application/ld+json">
@@ -99,29 +98,23 @@
   </nav>
 
   <main>
-    <nav aria-label="breadcrumb">
+    <nav aria-label="Putanja">
       <div class="container">
-        <ol class="breadcrumb" itemscope itemtype="https://schema.org/BreadcrumbList">
-          <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-            <a itemprop="item" href="index.html"><span itemprop="name">Početna</span></a>
-            <meta itemprop="position" content="1">
-          </li>
-          <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" aria-current="page">
-            <span itemprop="name">Kalkulator</span>
-            <meta itemprop="position" content="2">
-          </li>
+        <ol class="breadcrumb">
+          <li><a href="index.html">Početna</a></li>
+          <li aria-current="page">Besplatna natalna karta</li>
         </ol>
       </div>
     </nav>
 
-    <section class="hero compact">
+    <section class="hero tall">
       <div class="container">
         <h1>Besplatna natalna karta</h1>
-        <p>Izračunaj podznak i planete. Upiši kad i gde si na svetu, a ostalo radimo mi.</p>
+        <p>Upiši datum, vreme i mesto rođenja. Odmah dobijaš znak u kom su ti Sunce, Mesec i podznak, i crtež cele karte.</p>
       </div>
     </section>
 
-    <section style="padding-top: 0;">
+    <section class="lift">
       <div class="container">
         <div class="calc-box">
           <form id="calc-form" novalidate>
@@ -142,7 +135,7 @@
                 <div><label class="sub" for="birth-minute">Minut</label><input type="text" inputmode="numeric" id="birth-minute" maxlength="2" autocomplete="off" placeholder="30" aria-describedby="err-time"></div>
               </div>
               <label class="tick"><input type="checkbox" id="no-time"> Ne znam vreme rođenja</label>
-              <p class="hint" id="no-time-note" hidden>Nije problem. Dobićeš Sunce, Mesec i planete, samo bez podznaka i kuća, jer oni zavise od vremena.</p>
+              <p class="hint" id="no-time-note" hidden>Nije problem. Dobićeš Sunce, Mesec i planete, ali ne i podznak i kuće, jer oni zavise od vremena rođenja.</p>
               <p class="err" id="err-time" role="alert" hidden></p>
             </fieldset>
 
@@ -155,24 +148,23 @@
               <p class="err" id="err-place" role="alert" hidden></p>
             </div>
 
-            <div class="field" style="margin-bottom:0">
+            <div class="field">
               <button type="submit" class="btn btn-free" id="calc-submit">Izračunaj moju kartu</button>
               <p class="err" id="err-calc" role="alert" hidden></p>
             </div>
           </form>
-          <p class="source">Računa se u tvom telefonu ili računaru, podatke ne čuvamo. Mesta: GeoNames, CC BY 4.0.</p>
+          <p class="source">Karta se računa u tvom telefonu ili računaru. Podatke ne čuvamo. Mesta: GeoNames, CC BY 4.0.</p>
         </div>
 
         <div id="results" class="results" tabindex="-1" aria-label="Tvoja natalna karta">
           <h2 class="res-title">Tvoja natalna karta</h2>
           <p class="res-sub" id="res-sub"></p>
           <div class="big3" id="big3"></div>
-          <p class="res-note">Ovo je opšti opis znakova, isti za sve koji ih imaju. Kako se to troje slaže baš kod tebe, vidi se tek kad se karta čita kao celina.</p>
 
-          <div class="offer" id="calc-offer">
-            <h3>Snežana ti ovu kartu tumači telefonom</h3>
-            <p>Objašnjava kako se tvoje Sunce, Mesec i podznak slažu i odgovara na jedno do dva tvoja pitanja. Astrologijom se bavi oko 30 godina.</p>
-            <p class="offer-price">30 minuta, 1.950 RSD</p>
+          <div class="offer mt" id="calc-offer">
+            <h3>Zanima te šta ovo znači?</h3>
+            <p>Snežana ti telefonom tumači ovu kartu i odgovara na jedno ili dva tvoja pitanja. Astrologijom se bavi oko 30 godina.</p>
+            <p class="offer-price">30 minuta, 1.950 dinara</p>
             <a class="btn btn-primary" data-method="forma" href="kontakt.html?paket=uvodno&amp;iz=kalkulator" id="book-from-calc">Zakaži razgovor</a>
             <div class="offer-alt">
               <a data-method="poziv" href="tel:+381692510747">Pozovi 069 251 07 47</a>
@@ -183,60 +175,59 @@
 
           <div class="chart-card">
             <h3>Crtež tvoje karte</h3>
-            <p class="lead-left">Nebo u trenutku rođenja. Spoljni krug su znakovi, a simboli unutra planete. Plave linije su skladni odnosi među planetama, crvene su napeti.</p>
+            <p class="lead-left">U spoljnom krugu su znakovi, a unutar njega planete. Plave linije povezuju planete koje su u skladnom odnosu, a crvene one koje su u napetom.</p>
             <div id="chart-visual"></div>
           </div>
 
           <details class="more">
             <summary>Sve planete i njihovi znakovi</summary>
             <div class="more-body">
-              <p>Znak govori kako se planeta ponaša. Broj je stepen u znaku, od 0 do 30. Oznaka ℞ znači da je planeta bila retrogradna.</p>
+              <p>Uz svaku planetu piše znak u kom je bila i stepen u tom znaku. Oznaka ℞ znači da je planeta tada bila retrogradna.</p>
               <div class="planet-grid" id="planets-grid"></div>
             </div>
           </details>
           <details class="more" id="houses-details">
-            <summary>Dvanaest kuća, oblasti života</summary>
+            <summary>Dvanaest kuća</summary>
             <div class="more-body">
-              <p>Svaka kuća je jedna oblast života. Znak na njenom početku pokazuje kako joj prilaziš.</p>
+              <p>Svaka kuća predstavlja jednu oblast života. Uz nju piše znak u kom ta kuća počinje.</p>
               <div class="planet-grid" id="houses-grid"></div>
             </div>
           </details>
           <details class="more">
-            <summary>Aspekti, odnosi između planeta (<span id="aspects-count">0</span>)</summary>
+            <summary>Aspekti između planeta (<span id="aspects-count">0</span>)</summary>
             <div class="more-body">
-              <p>Aspekti pokazuju kako planete utiču jedna na drugu. Najjači su na vrhu.</p>
+              <p>Aspekti su uglovi između planeta. Najtačniji su na vrhu liste.</p>
               <div class="aspects-grid" id="aspects-grid"></div>
             </div>
           </details>
-          <p class="center mt"><button type="button" class="btn btn-secondary" id="calc-again">Izračunaj kartu za nekog drugog</button></p>
+          <p class="center mt"><button type="button" class="btn btn-secondary" id="calc-again">Izračunaj još jednu kartu</button></p>
         </div>
       </div>
     </section>
 
-    <section>
+    <section class="last">
       <div class="container">
         <h2 class="section-title">Najčešća pitanja o kalkulatoru</h2>
         <div class="faq-grid">
           <details class="faq-item">
-            <summary>Šta su aspekti u natalnoj karti?</summary>
-            <p>Aspekti su uglovi između planeta u tvojoj natalnoj karti. Pokazuju kako različite energije "komuniciraju" međusobno. Glavni aspekti su: <strong>konjunkcija</strong> (0° — planete rade zajedno), <strong>seksil</strong> (60° — laka saradnja), <strong>kvadrat</strong> (90° — tenzija i rast), <strong>trigon</strong> (120° — prirodna harmonija) i <strong>opozicija</strong> (180° — polaritet i balans). U našem kalkulatoru vidiš sve glavne aspekte sa tačnim orbom (odstupanjem).</p>
-          </details>
-
-          <details class="faq-item">
-            <summary>Kako izračunati podznak (Ascendent) besplatno?</summary>
-            <p>Unesi tačan datum, vreme i grad rođenja u naš kalkulator. Podznak je znak koji je izlazio na istočnom horizontu u trenutku rođenja i utiče na to kako te drugi vide. Swiss Ephemeris proračun garantuje preciznost.</p>
+            <summary>Kako da saznam svoj podznak?</summary>
+            <p>Upiši datum, vreme i mesto rođenja. Podznak ili ascendent je znak koji se rađao na istočnom horizontu u trenutku tvog rođenja. Menja se otprilike na svaka dva sata, pa je važno da vreme bude tačno.</p>
           </details>
           <details class="faq-item">
-            <summary>Šta ako ne znam tačno vreme rođenja?</summary>
-            <p>Označi „Ne znam vreme rođenja“ i dobićeš kartu bez podznaka i kuća, jer oni zavise od vremena. Vreme rođenja piše u izvodu iz matične knjige rođenih, a često ga znaju i roditelji.</p>
+            <summary>Šta ako ne znam vreme rođenja?</summary>
+            <p>Označi „Ne znam vreme rođenja“ i dobićeš kartu bez podznaka i kuća. Vreme rođenja često piše na otpusnoj listi iz porodilišta i u izvodu iz matične knjige rođenih, a možda ga znaju i tvoji roditelji.</p>
           </details>
           <details class="faq-item">
-            <summary>Da li se moji podaci čuvaju?</summary>
-            <p>Ne. Svi proračuni se vrše direktno u tvom browseru. Astro7Spells ne čuva tvoje podatke o rođenju na serveru. Šalju se samo ako zakažeš razgovor, i to samo ono što vidiš u formi ili poruci.</p>
+            <summary>Šta su aspekti?</summary>
+            <p>Aspekti su uglovi između planeta. Glavnih je pet: <strong>konjunkcija</strong> (0°), <strong>sekstil</strong> (60°), <strong>kvadrat</strong> (90°), <strong>trigon</strong> (120°) i <strong>opozicija</strong> (180°). Trigon i sekstil smatraju se skladnim, a kvadrat i opozicija napetim odnosom.</p>
           </details>
           <details class="faq-item">
-            <summary>Koliko je tačan ovaj kalkulator u odnosu na astrologa?</summary>
-            <p>Kalkulator je astrološki tačan jer koristi Swiss Ephemeris - iste podatke koje koriste profesionalni astrolozi. Razlika je u tumačenju: algoritam daje podatke, astrolog daje <em>značenje</em> u kontekstu tvog života.</p>
+            <summary>Da li čuvate moje podatke?</summary>
+            <p>Ne. Karta se računa u tvom telefonu ili računaru i podaci o rođenju ne stižu do nas. Dobijamo ih samo ako nam ih pošalješ u upitu ili poruci.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Koliko je kalkulator tačan?</summary>
+            <p>Položaje planeta računamo pomoću baze Swiss Ephemeris, koju koriste i profesionalni astrolozi. Kalkulator daje podatke, a astrolog objašnjava šta oni znače za tvoj život.</p>
           </details>
         </div>
       </div>
@@ -244,30 +235,41 @@
   </main>
 
   <footer>
-    <div class="container" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; text-align: left;">
-      <div>
-        <p style="font-weight: 600; margin-bottom: 8px;">Astro7Spells</p>
-        <p style="font-size: 0.85rem;">Besplatna natalna karta sa tumačenjem na srpskom.</p>
+    <div class="container foot">
+      <div class="foot-brand">
+        <p class="logo">Astro7Spells</p>
+        <p>Besplatna natalna karta i razgovor sa astrologom Snežanom.</p>
       </div>
       <div>
-        <p style="font-weight: 600; margin-bottom: 8px;">Usluge</p>
-        <ul style="list-style: none; font-size: 0.85rem; line-height: 2;">
-          <li><a href="kalkulator.html" style="color: var(--text-muted); text-decoration: none;">Besplatna karta</a></li>
-          <li><a href="tumacenje-natalne-karte.html" style="color: var(--text-muted); text-decoration: none;">Tumačenje telefonom</a></li>
-          <li><a href="cenovnik.html" style="color: var(--text-muted); text-decoration: none;">Cenovnik</a></li>
-          <li><a href="kontakt.html" style="color: var(--text-muted); text-decoration: none;">Kontakt</a></li>
+        <p class="foot-h">Na sajtu</p>
+        <ul>
+          <li><a href="kalkulator.html">Besplatna karta</a></li>
+          <li><a href="tumacenje-natalne-karte.html">Razgovor sa Snežanom</a></li>
+          <li><a href="cenovnik.html">Cene</a></li>
+          <li><a href="poklon-vaucer.html">Poklon vaučer</a></li>
         </ul>
       </div>
       <div>
-        <p style="font-weight: 600; margin-bottom: 8px;">Pravno</p>
-        <ul style="list-style: none; font-size: 0.85rem; line-height: 2;">
-          <li><a href="privacy-policy.html" style="color: var(--text-muted); text-decoration: none;">Politika privatnosti</a></li>
-          <li><a href="terms.html" style="color: var(--text-muted); text-decoration: none;">Uslovi korišćenja</a></li>
+        <p class="foot-h">Pročitaj</p>
+        <ul>
+          <li><a href="blog/sta-je-natalna-karta.html">Šta je natalna karta</a></li>
+          <li><a href="blog/kako-izracunati-podznak.html">Kako se računa podznak</a></li>
+          <li><a href="blog/aspekti-u-astrologiji.html">Šta su aspekti</a></li>
+          <li><a href="uporedni-vodic.html">Uporedni vodič</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="foot-h">Kontakt</p>
+        <ul>
+          <li><a href="tel:+381692510747">069 251 07 47</a></li>
+          <li>Poziv, Viber i WhatsApp</li>
+          <li><a href="kontakt.html">Zakaži razgovor</a></li>
         </ul>
       </div>
     </div>
-    <div class="container" style="text-align: center; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border);">
-      <p style="font-size: 0.8rem;">© 2026 Astro7Spells. Sva prava zadržana.</p>
+    <div class="container foot-end">
+      <p>© 2026 Astro7Spells. Sva prava zadržana.</p>
+      <p><a href="privacy-policy.html">Politika privatnosti</a> <a href="terms.html">Uslovi korišćenja</a></p>
     </div>
   </footer>
 

@@ -1,48 +1,18 @@
-// Kratka objašnjenja za besplatnu kartu: Sunce, Mesec i podznak u svakom znaku.
-// Opšti opisi znaka, isti za sve koji ga imaju. Menja se samo tekst ispod.
+// Nazivi i simboli znakova.
 export const signs = ['Ovan','Bik','Blizanci','Rak','Lav','Devica','Vaga','Škorpija','Strelac','Jarac','Vodolija','Ribe'];
 // "u Biku", "u Jarcu"
 export const signsIn = ['Ovnu','Biku','Blizancima','Raku','Lavu','Devici','Vagi','Škorpiji','Strelcu','Jarcu','Vodoliji','Ribama'];
-
-export const sun = [
-  'Pokreće te izazov. Voliš da kreneš odmah, a najteže ti pada kad moraš dugo da čekaš.',
-  'Pokreće te sigurnost. Gradiš polako i temeljno i ceniš ono što traje, a žurbu i nagle promene teško podnosiš.',
-  'Pokreće te radoznalost. Učiš kroz razgovor i nove ljude, a dosada ti je najveći neprijatelj.',
-  'Pokreće te pripadnost. Porodica i dom su ti oslonac, a ljude pamtiš po tome kako su se ophodili prema tebi.',
-  'Pokreće te želja da ostaviš trag. Daješ mnogo kad osetiš da se tvoj trud vidi, a ravnodušnost te pogodi više nego kritika.',
-  'Pokreće te potreba da stvari rade kako treba. Primećuješ detalje koje drugi preskoče, a od sebe tražiš više nego od drugih.',
-  'Pokreće te ravnoteža. Vidiš obe strane priče i tražiš dogovor, pa ti odluke ponekad oduzmu više vremena.',
-  'Pokreće te istina ispod površine. Kad ti je do nečega stalo, ideš do kraja, a poverenje daješ sporo i retko.',
-  'Pokreće te širina. Trebaju ti prostor, putovanja i smisao, a sitna pravila te brzo umore.',
-  'Pokreće te cilj. Radiš strpljivo i na duge staze, a odmor često ostaviš za kasnije.',
-  'Pokreće te sloboda da misliš svojom glavom. Vidiš kako bi nešto moglo drugačije i teško ti je tamo gde se pitanja ne postavljaju.',
-  'Pokreće te osećaj. Lako naslutiš raspoloženje drugih i imaš bujnu maštu, a svoje granice ponekad primetiš tek kad ih neko pređe.'
-];
-export const moon = [
-  'Osećanja ti dolaze naglo i jako, a prolaze brzo. Smiriš se kad nešto odmah preduzmeš.',
-  'Treba ti mir, bliskost i poznat ritam. Sporo se uznemiriš, ali se sporo i vraćaš u ravnotežu.',
-  'Osećanja razumeš tek kad ih izgovoriš. Razgovor te smiruje, a tišina te brine.',
-  'Osećaš duboko i dugo pamtiš. Najlakše ti je među svojima, gde ne moraš ništa da glumiš.',
-  'Srce ti je otvoreno i voliš da pokažeš ljubav. Zauzvrat ti treba da osetiš da si nekome na prvom mestu.',
-  'Smiruje te red. Brigu pokazuješ kroz dela, a kad nešto ne štima, dugo to vrtiš u glavi.',
-  'Treba ti sklad i neko pored sebe. Svađa te iscrpi, pa ponekad prećutiš ono što ti smeta.',
-  'Osećaš snažno, ali to retko pokažeš. Kad nekome veruješ, vezuješ se potpuno.',
-  'Kad ti je teško, treba ti pokret i otvoren prostor. Raspoloženje ti popravljaju planovi i nešto novo pred tobom.',
-  'Osećanja držiš pod kontrolom i oslanjaš se na sebe. Drugi često ne vide koliko nosiš.',
-  'Osećanja prvo posmatraš, pa ih tek onda živiš. Treba ti bliskost koja ne guši.',
-  'Upijaš tuđa raspoloženja kao svoja. Treba ti vreme nasamo da odvojiš šta je tvoje, a šta nije.'
-];
-export const asc = [
-  'Deluješ direktno i kao neko ko zna šta hoće. Ponekad kreneš brže nego što drugi očekuju.',
-  'Deluješ smireno i pouzdano. Ljudima je uz tebe lako jer ne stvaraš paniku.',
-  'Deluješ razgovorljivo i brzo. Lako započinješ razgovor i sa nepoznatima.',
-  'Deluješ toplo i pažljivo. U početku se držiš malo po strani, dok ne proceniš kome možeš da se otvoriš.',
-  'Kad uđeš u prostoriju, to se primeti. Deluješ sigurno i srdačno, i onda kad se iznutra tako ne osećaš.',
-  'Deluješ uredno, skromno i promišljeno. Prvo posmatraš, pa tek onda govoriš.',
-  'Deluješ prijatno i uglađeno. Umeš sa ljudima i lako smiriš napetu situaciju.',
-  'Deluješ zatvoreno i snažno. Ljudi osete da vidiš više nego što kažeš.',
-  'Deluješ otvoreno i vedro. Kažeš šta misliš i retko to umotavaš.',
-  'Deluješ ozbiljno i zrelo. Ljudi ti brzo povere odgovornost, a tvoju toplinu upoznaju tek kasnije.',
-  'Deluješ nesvakidašnje i nezavisno. Prijateljski prilaziš svima, ali držiš malu distancu.',
-  'Deluješ blago i sanjivo. Ljudi ti se lako poveravaju, i kad ih ne pitaš.'
+export const signGlyphs = [
+  "M4 9c0-4.5 7-4.5 8 4v8M20 9c0-4.5-7-4.5-8 4",
+  "M5 3c1 4.7 4 6 7 6s6-1.3 7-6M17.5 14.5a5.5 5.5 0 1 1-11 0a5.5 5.5 0 1 1 11 0",
+  "M5 4c4 2.5 10 2.5 14 0M5 20c4-2.5 10-2.5 14 0M9 5.5v13M15 5.5v13",
+  "M10.5 9.5a3 3 0 1 1-6 0c0-5 9-7.5 15-3M13.5 14.5a3 3 0 1 1 6 0c0 5-9 7.5-15 3",
+  "M9.5 14.5a2.8 2.8 0 1 1-5.6 0a2.8 2.8 0 1 1 5.6 0M9 13c-4.5-6-.5-10 3.5-10s6.5 4 4 8.5c-2.5 4.5-2.5 9 3 8.5",
+  "M3 5c2 0 2.5 1.5 2.5 3v9M5.5 8c0-4 5-4 5 0v9M10.5 8c0-4 5-4 5 0v8c0 3 2 5 4.5 5M15.5 11c4.5-4.5 7.5 3-3 9.5",
+  "M4 20h16M4 15.5h5.5c-5-4.5-2-10.5 2.5-10.5s7.5 6 2.5 10.5H20",
+  "M3 5c2 0 2.5 1.5 2.5 3v9M5.5 8c0-4 5-4 5 0v9M10.5 8c0-4 5-4 5 0v8c0 2.5 1.5 3.5 5 3.5M18.2 17l2.5 2.5-2.5 2.5",
+  "M5 19L19 5M11 5h8v8M7.5 11l5.5 5.5",
+  "M3.5 5c3 0 3.5 2.5 3.5 5v6M7 10c0-5 6-5 6 0v6c0 3-1.5 5-4 5M13 16a3.2 3.2 0 1 1 3.2 3.2c-1.7 0-3.2-1.5-3.2-3.2",
+  "M3 10l3.6-4 3.6 4 3.6-4 3.6 4L21 6M3 17.5l3.6-4 3.6 4 3.6-4 3.6 4 3.6-4",
+  "M6 4c4 5 4 11 0 16M18 4c-4 5-4 11 0 16M4 12h16"
 ];

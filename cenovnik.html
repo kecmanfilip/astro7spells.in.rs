@@ -9,7 +9,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-  <meta name="theme-color" content="#dc2626">
+  <meta name="theme-color" content="#17183f">
   <meta name="description" content="Cenovnik tumačenja natalne karte telefonom: uvodno 1.950 RSD, kompletna karta 3.950 RSD. Astrolog sa 30 godina iskustva. Javne cene.">
   <meta name="keywords" content="cena natalne karte, tumačenje natalne karte cena, astrološka konsultacija cena, koliko košta natalna karta, natalna karta srbija cena">
   <link rel="canonical" href="https://astro7spell.in.rs/cenovnik.html">
@@ -19,9 +19,8 @@
   <meta property="og:title" content="Tumačenje Natalne Karte – Cena od 1.950 RSD | Astro7Spells">
   <meta property="og:description" content="Cenovnik tumačenja natalne karte telefonom: uvodno 1.950 RSD, kompletna karta 3.950 RSD. Astrolog sa 30 godina iskustva. Javne cene.">
   <meta property="og:locale" content="sr_RS">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/gloock-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 
   <script type="application/ld+json">
@@ -164,161 +163,162 @@
   </nav>
 
   <main>
-    <nav aria-label="breadcrumb">
+    <nav aria-label="Putanja">
       <div class="container">
-        <ol class="breadcrumb" itemscope itemtype="https://schema.org/BreadcrumbList">
-          <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-            <a itemprop="item" href="index.html"><span itemprop="name">Početna</span></a>
-            <meta itemprop="position" content="1">
-          </li>
-          <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" aria-current="page">
-            <span itemprop="name">Cenovnik</span>
-            <meta itemprop="position" content="2">
-          </li>
+        <ol class="breadcrumb">
+          <li><a href="index.html">Početna</a></li>
+          <li aria-current="page">Cene</li>
         </ol>
       </div>
     </nav>
 
-    <section class="hero compact">
+    <section class="hero">
       <div class="container">
-        <h1>Cena tumačenja natalne karte</h1>
-        <p>Izaberi prema onome što te zanima. Svaki razgovor je telefonom, uživo sa Snežanom.</p>
-      </div>
-    </section>
-
-    <section class="tight after-hero">
-      <div class="container">
-        <p class="freeline">Treba ti samo izračun? <a href="kalkulator.html">Karta je besplatna</a>.</p>
-        <div class="price-list">
-          <div class="price-card featured" itemscope itemtype="https://schema.org/Offer">
-            <meta itemprop="price" content="1950"><meta itemprop="priceCurrency" content="RSD">
-            <div class="badge start">Dobar početak</div>
-            <h2 itemprop="name">Uvodno tumačenje</h2>
-            <p class="for">Za prvi razgovor sa astrologom, kratko i jasno.</p>
-            <div class="price">1.950 <span>RSD</span></div>
-            <div class="price-note">30 minuta telefonom, oko 17 EUR</div>
-            <ul class="price-features"><li>Sunce, Mesec, podznak i vladar karte</li><li>Odgovor na jedno do dva pitanja</li></ul>
-            <a href="kontakt.html?paket=uvodno" class="btn btn-primary" style="width:100%; justify-content:center;">Zakaži razgovor</a>
-          </div>
-          <div class="price-card" itemscope itemtype="https://schema.org/Offer">
-            <meta itemprop="price" content="2250"><meta itemprop="priceCurrency" content="RSD">
-            <h2 itemprop="name">Tranziti i prognoza</h2>
-            <p class="for">Kad te zanima šta te čeka narednih meseci.</p>
-            <div class="price">2.250 <span>RSD</span></div>
-            <div class="price-note">30 minuta telefonom, oko 19 EUR</div>
-            <ul class="price-features"><li>Šta se dešava sada</li><li>Šta donosi narednih 3 do 6 meseci</li><li>Povoljni i izazovni periodi</li></ul>
-            <a href="kontakt.html?paket=tranziti" class="btn btn-secondary" style="width:100%; justify-content:center;">Zakaži razgovor</a>
-          </div>
-          <div class="price-card" itemscope itemtype="https://schema.org/Offer">
-            <meta itemprop="price" content="2950"><meta itemprop="priceCurrency" content="RSD">
-            <h2 itemprop="name">Uporedni horoskop</h2>
-            <p class="for">Kad te zanima odnos sa partnerom.</p>
-            <div class="price">2.950 <span>RSD</span></div>
-            <div class="price-note">45 minuta telefonom, oko 25 EUR</div>
-            <ul class="price-features"><li>Poređenje dve natalne karte</li><li>Jake i slabe strane veze</li><li>Saveti za skladniji odnos</li></ul>
-            <a href="kontakt.html?paket=uporedni" class="btn btn-secondary" style="width:100%; justify-content:center;">Zakaži razgovor</a>
-          </div>
-          <div class="price-card" itemscope itemtype="https://schema.org/Offer">
-            <meta itemprop="price" content="3950"><meta itemprop="priceCurrency" content="RSD">
-            <h2 itemprop="name">Kompletna natalna karta</h2>
-            <p class="for">Kad želiš celu sliku, sve oblasti života.</p>
-            <div class="price">3.950 <span>RSD</span></div>
-            <div class="price-note">60 minuta telefonom, oko 34 EUR</div>
-            <ul class="price-features"><li>Svih 12 kuća detaljno</li><li>Tranziti za narednih 6 meseci</li><li>Praktični saveti</li></ul>
-            <a href="kontakt.html?paket=kompletna" class="btn btn-secondary" style="width:100%; justify-content:center;">Zakaži razgovor</a>
-          </div>
-          <div class="price-card wide" itemscope itemtype="https://schema.org/Offer">
-            <meta itemprop="price" content="7950"><meta itemprop="priceCurrency" content="RSD">
-            <h2 itemprop="name">Premium paket</h2>
-            <p class="for">Kad želiš sve: sebe, odnos i prognozu.</p>
-            <div class="price">7.950 <span>RSD</span></div>
-            <div class="price-note">3 odvojena razgovora, oko 68 EUR</div>
-            <ul class="price-features"><li>Kompletna natalna karta, uporedni horoskop i tranziti</li><li>Oko 13% jeftinije nego pojedinačno</li></ul>
-            <a href="kontakt.html?paket=premium" class="btn btn-secondary" style="width:100%; justify-content:center;">Zakaži razgovor</a>
-          </div>
-        </div>
+        <h1>Cene razgovora sa astrologom</h1>
+        <p>Izaberi prema onome što te zanima. Svaki razgovor vodiš uživo sa Snežanom, telefonom.</p>
       </div>
     </section>
 
     <section class="tight">
       <div class="container">
-        <h2 class="section-title">Kako se zakazuje i plaća</h2>
-        <ol class="steps">
-          <li><strong>Pošalješ upit</strong><span>Upit ne košta ništa i ne obavezuje te.</span></li>
-          <li><strong>Dogovorimo termin i plaćanje</strong><span>Javimo se u roku od 24 sata. Termin važi kad uplata bude potvrđena.</span></li>
-          <li><strong>Snežana te zove</strong><span>Ako otkažeš najkasnije 24 sata ranije, vraćamo ceo iznos.</span></li>
-        </ol>
-        <p class="center mt" style="color:var(--text-muted)">Ne znaš šta da izabereš? Počni od uvodnog tumačenja ili <a href="kontakt.html?paket=pitanje" style="color:var(--accent);font-weight:600">nas pitaj</a>.</p>
-      </div>
-    </section>
-
-    <section style="padding-top: 0;">
-      <div class="container">
-        <div class="cta-box">
-          <h2>Tumačenje kao poklon</h2>
-          <p>Svako tumačenje iz cenovnika možeš da pokloniš. Vaučer stiže mejlom sa jedinstvenim kodom, za Novu godinu, rođendan ili godišnjicu.</p>
-          <div class="hero-btns" style="margin-top:8px;">
-            <a href="poklon-vaucer.html" class="btn btn-primary">Poklon vaučer</a>
+        <p class="freeline">Samo računaš kartu? <a href="kalkulator.html">Izračunavanje je besplatno.</a></p>
+        <div class="price-list">
+          <div class="price-card featured">
+            <span class="badge">Dobar početak</span>
+            <h2>Uvodno tumačenje</h2>
+            <p class="for">Za prvi razgovor sa astrologom.</p>
+            <div class="price">1.950 <span>dinara</span></div>
+            <p class="price-note">30 minuta, oko 17 evra</p>
+            <ul class="price-features"><li>Sunce, Mesec, podznak i vladar karte</li><li>Odgovor na jedno ili dva pitanja</li></ul>
+            <a href="kontakt.html?paket=uvodno" class="btn btn-primary">Zakaži razgovor</a>
+          </div>
+          <div class="price-card">
+            
+            <h2>Tranziti i prognoza</h2>
+            <p class="for">Kad te zanima šta te čeka.</p>
+            <div class="price">2.250 <span>dinara</span></div>
+            <p class="price-note">30 minuta, oko 19 evra</p>
+            <ul class="price-features"><li>Šta se dešava sada</li><li>Šta donosi narednih tri do šest meseci</li><li>Povoljni i teži periodi</li></ul>
+            <a href="kontakt.html?paket=tranziti" class="btn btn-primary">Zakaži razgovor</a>
+          </div>
+          <div class="price-card">
+            
+            <h2>Uporedni horoskop</h2>
+            <p class="for">Kad te zanima odnos sa partnerom.</p>
+            <div class="price">2.950 <span>dinara</span></div>
+            <p class="price-note">45 minuta, oko 25 evra</p>
+            <ul class="price-features"><li>Poređenje dve natalne karte</li><li>Jake i slabe strane veze</li><li>Saveti za skladniji odnos</li></ul>
+            <a href="kontakt.html?paket=uporedni" class="btn btn-primary">Zakaži razgovor</a>
+          </div>
+          <div class="price-card">
+            
+            <h2>Kompletna natalna karta</h2>
+            <p class="for">Kad želiš da čuješ sve o svojoj karti.</p>
+            <div class="price">3.950 <span>dinara</span></div>
+            <p class="price-note">60 minuta, oko 34 evra</p>
+            <ul class="price-features"><li>Svih 12 kuća, detaljno</li><li>Tranziti za narednih šest meseci</li><li>Praktični saveti</li></ul>
+            <a href="kontakt.html?paket=kompletna" class="btn btn-primary">Zakaži razgovor</a>
+          </div>
+          <div class="price-card">
+            
+            <h2>Premium paket</h2>
+            <p class="for">Tri odvojena razgovora po nižoj ceni.</p>
+            <div class="price">7.950 <span>dinara</span></div>
+            <p class="price-note">3 razgovora, oko 68 evra</p>
+            <ul class="price-features"><li>Kompletna natalna karta</li><li>Uporedni horoskop</li><li>Tranziti i prognoza</li><li>Oko 13% povoljnije nego pojedinačno</li></ul>
+            <a href="kontakt.html?paket=premium" class="btn btn-primary">Zakaži razgovor</a>
           </div>
         </div>
       </div>
     </section>
 
-    <section>
+    <section class="tight band">
+      <div class="container">
+        <h2 class="section-title">Kako se zakazuje i plaća</h2>
+        <ol class="steps">
+          <li><strong>Pošalješ upit</strong><span>Upit te ništa ne košta i ni na šta te ne obavezuje.</span></li>
+          <li><strong>Dogovorimo termin i plaćanje</strong><span>Javljamo ti se u roku od 24 sata. Termin važi kad uplata bude potvrđena.</span></li>
+          <li><strong>Snežana te zove</strong><span>Ako otkažeš najkasnije 24 sata pre termina, vraćamo ti ceo iznos.</span></li>
+        </ol>
+        <p class="center mt">Ne znaš šta da izabereš? Počni od uvodnog tumačenja ili <a href="kontakt.html?paket=pitanje">pitaj nas</a>.</p>
+      </div>
+    </section>
+
+    <section class="tight">
       <div class="container">
         <h2 class="section-title">Najčešća pitanja o cenama</h2>
         <div class="faq-grid">
           <details class="faq-item">
-            <summary>Koliko košta tumačenje natalne karte kod ostalih astrologa?</summary>
-            <p>U Srbiji cene variraju: Astropedija i Astrobejb su besplatni (automatski), Olja Petković nudi pisan izveštaj od 1.799 RSD, Boban Vujović je astrolog sa dugogodišnjim iskustvom (od 1988.) čije konsultacije koštaju 12.000 RSD za 30 minuta i 24.000 RSD za 90 minuta, Astro Bejb naplaćuje konsultacije 35 do 100 EUR, a Flow With Tereza ne objavljuje cenu. Astro7Spells je u nižem cenovnom rangu uz direktnu interakciju sa astrologom.</p>
-          </details>
-          <details class="faq-item">
             <summary>Kako se plaća?</summary>
-            <p>Način plaćanja dogovaramo kad ti se javimo, a termin važi kad uplata bude potvrđena. Ako otkažeš najkasnije 24 sata pre termina, vraćamo ceo iznos, a ako otkažeš kasnije, polovinu. Ako se u dogovoreno vreme ne javiš, a nisi otkazao termin, novac ne vraćamo. Ovo piše i u <a href="terms.html">uslovima korišćenja</a>.</p>
+            <p>Način plaćanja dogovaramo kad ti se javimo. Termin važi kad uplata bude potvrđena. Ako otkažeš najkasnije 24 sata pre termina, vraćamo ti ceo iznos, a ako otkažeš kasnije, polovinu. Ako se u dogovoreno vreme ne javiš, a termin nije otkazan, novac ne vraćamo. Sve to piše i u <a href="terms.html">uslovima korišćenja</a>.</p>
           </details>
           <details class="faq-item">
-            <summary>Da li mogu platiti na rate?</summary>
-            <p>Trenutno ne nudimo plaćanje na rate. Međutim, uvodno tumačenje od 1.950 RSD je pristupačno većini korisnika. Ako želiš više tumačenja, preporučujemo premium paket od 7.950 RSD koji je oko 13% jeftiniji nego pojedinačne usluge.</p>
+            <summary>Koliko unapred treba da zakažem?</summary>
+            <p>Uvodno tumačenje i tranziti su obično slobodni u roku od 48 sati. Za kompletnu natalnu kartu i uporedni horoskop potrebna je priprema, pa ih zakaži tri do pet dana ranije. Za Premium paket termine biramo po dogovoru.</p>
           </details>
           <details class="faq-item">
-            <summary>Šta ako mi se tumačenje ne svidi?</summary>
-            <p>Uvereni smo u kvalitet naših usluga. Ako nisi zadovoljan uvodnim tumačenjem, kontaktiraj nas u roku od 24 sata i pokušaćemo da rešimo problem ili ponudimo alternativu. Za kompletna tumačenja primenjujemo politiku zadovoljstva klijenata.</p>
+            <summary>Da li može da se plati na rate?</summary>
+            <p>Ne, plaćanje na rate trenutno nije moguće.</p>
           </details>
           <details class="faq-item">
-            <summary>Koliko unapred treba zakazati termin?</summary>
-            <p>Uvodna i tranzitna tumačenja su obično dostupna u roku od 48 sati. Kompletna tumačenja i uporedni horoskop zahtevaju malo više pripreme, pa preporučujemo zakazivanje 3-5 dana unapred. Premium paket se zakazuje po dogovoru.</p>
+            <summary>Šta ako mi se tumačenje ne dopadne?</summary>
+            <p>Ako ti se uvodno tumačenje ne dopadne, javi nam se u roku od 24 sata i potražićemo rešenje ili ti ponuditi zamenu.</p>
           </details>
+          <details class="faq-item">
+            <summary>Koliko košta tumačenje kod drugih astrologa?</summary>
+            <p>Cene u Srbiji se mnogo razlikuju. Olja Petković nudi pisani izveštaj od 1.799 dinara, Astrobejb naplaćuje konsultacije od 35 do 100 evra, a Boban Vujović, koji se astrologijom bavi od 1988. godine, naplaćuje 12.000 dinara za 30 minuta. Flow With Tereza ne objavljuje cenu. Astropedija i Astrobejb imaju i besplatna automatska tumačenja.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="last">
+      <div class="container">
+        <div class="cta-box">
+          <h2>Pokloni razgovor</h2>
+          <p>Svako tumačenje iz cenovnika možeš i da pokloniš, za rođendan, godišnjicu ili Novu godinu. Vaučer stiže mejlom.</p>
+          <div class="hero-btns"><a href="poklon-vaucer.html" class="btn btn-primary">Naruči poklon vaučer</a></div>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="container" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; text-align: left;">
-      <div>
-        <p style="font-weight: 600; margin-bottom: 8px;">Astro7Spells</p>
-        <p style="font-size: 0.85rem;">Besplatna natalna karta sa tumačenjem na srpskom.</p>
+    <div class="container foot">
+      <div class="foot-brand">
+        <p class="logo">Astro7Spells</p>
+        <p>Besplatna natalna karta i razgovor sa astrologom Snežanom.</p>
       </div>
       <div>
-        <p style="font-weight: 600; margin-bottom: 8px;">Usluge</p>
-        <ul style="list-style: none; font-size: 0.85rem; line-height: 2;">
-          <li><a href="kalkulator.html" style="color: var(--text-muted); text-decoration: none;">Besplatna karta</a></li>
-          <li><a href="tumacenje-natalne-karte.html" style="color: var(--text-muted); text-decoration: none;">Tumačenje telefonom</a></li>
-          <li><a href="poklon-vaucer.html" style="color: var(--text-muted); text-decoration: none;">Poklon vaučer</a></li>
-          <li><a href="cenovnik.html" style="color: var(--text-muted); text-decoration: none;">Cenovnik</a></li>
-          <li><a href="kontakt.html" style="color: var(--text-muted); text-decoration: none;">Kontakt</a></li>
+        <p class="foot-h">Na sajtu</p>
+        <ul>
+          <li><a href="kalkulator.html">Besplatna karta</a></li>
+          <li><a href="tumacenje-natalne-karte.html">Razgovor sa Snežanom</a></li>
+          <li><a href="cenovnik.html">Cene</a></li>
+          <li><a href="poklon-vaucer.html">Poklon vaučer</a></li>
         </ul>
       </div>
       <div>
-        <p style="font-weight: 600; margin-bottom: 8px;">Pravno</p>
-        <ul style="list-style: none; font-size: 0.85rem; line-height: 2;">
-          <li><a href="privacy-policy.html" style="color: var(--text-muted); text-decoration: none;">Politika privatnosti</a></li>
-          <li><a href="terms.html" style="color: var(--text-muted); text-decoration: none;">Uslovi korišćenja</a></li>
+        <p class="foot-h">Pročitaj</p>
+        <ul>
+          <li><a href="blog/sta-je-natalna-karta.html">Šta je natalna karta</a></li>
+          <li><a href="blog/kako-izracunati-podznak.html">Kako se računa podznak</a></li>
+          <li><a href="blog/aspekti-u-astrologiji.html">Šta su aspekti</a></li>
+          <li><a href="uporedni-vodic.html">Uporedni vodič</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="foot-h">Kontakt</p>
+        <ul>
+          <li><a href="tel:+381692510747">069 251 07 47</a></li>
+          <li>Poziv, Viber i WhatsApp</li>
+          <li><a href="kontakt.html">Zakaži razgovor</a></li>
         </ul>
       </div>
     </div>
-    <div class="container" style="text-align: center; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border);">
-      <p style="font-size: 0.8rem;">© 2026 Astro7Spells. Sva prava zadržana.</p>
+    <div class="container foot-end">
+      <p>© 2026 Astro7Spells. Sva prava zadržana.</p>
+      <p><a href="privacy-policy.html">Politika privatnosti</a> <a href="terms.html">Uslovi korišćenja</a></p>
     </div>
   </footer>
 

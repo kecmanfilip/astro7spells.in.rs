@@ -9,112 +9,15 @@
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-  <meta name="theme-color" content="#dc2626">
+  <meta name="theme-color" content="#17183f">
   <meta name="description" content="Zakaži telefonsko tumačenje natalne karte. Pošalji podatke o rođenju, javljamo se u roku od 24 sata sa predlogom termina.">
   <link rel="canonical" href="https://astro7spell.in.rs/kontakt.html">
   <meta property="og:url" content="https://astro7spell.in.rs/kontakt.html">
   <meta property="og:title" content="Zakaži Tumačenje Natalne Karte Telefonom | Astro7Spells">
   <meta property="og:description" content="Zakaži telefonsko tumačenje natalne karte. Pošalji podatke o rođenju, javljamo se u roku od 24 sata sa predlogom termina.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/gloock-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
-  <style>
-    .contact-layout {
-      display: grid;
-      grid-template-columns: 1.7fr 1fr;
-      gap: 48px;
-      align-items: start;
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-    .contact-info {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-    .contact-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px 28px;
-      display: flex;
-      align-items: flex-start;
-      gap: 16px;
-      transition: box-shadow 0.2s;
-    }
-    .contact-card:hover {
-      box-shadow: 0 8px 24px rgba(124,58,237,0.08);
-    }
-    .contact-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.3rem;
-      flex-shrink: 0;
-    }
-    .contact-card h4 {
-      margin: 0 0 4px;
-      font-size: 1rem;
-    }
-    .contact-card p {
-      margin: 0;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      line-height: 1.5;
-    }
-    .contact-form-wrap {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 40px;
-    }
-    .contact-form-wrap h2 {
-      margin: 0 0 8px;
-      font-size: 1.4rem;
-    }
-    .contact-form-wrap > p {
-      margin: 0 0 28px;
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
-    .form-success {
-      display: none;
-      background: linear-gradient(135deg, #ecfdf5, #d1fae5);
-      border: 1px solid #34d399;
-      border-radius: 16px;
-      padding: 32px 24px;
-      text-align: center;
-      color: #065f46;
-    }
-    .form-success.visible { display: block; }
-    .form-error {
-      display: none;
-      background: #fef2f2;
-      border: 1px solid #f87171;
-      border-radius: 12px;
-      padding: 16px;
-      text-align: center;
-      color: #991b1b;
-      margin-bottom: 20px;
-      font-size: 0.9rem;
-    }
-    .form-error.visible { display: block; }
-    .form-row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-    @media (max-width: 800px) {
-      .contact-form-wrap { padding: 24px 18px; }
-      .contact-layout { grid-template-columns: 1fr; }
-      .form-row-2 { grid-template-columns: 1fr; }
-    }
-  </style>
 </head>
 <body>
   <nav>
@@ -131,7 +34,7 @@
   </nav>
 
   <main>
-    <nav aria-label="breadcrumb">
+    <nav aria-label="Putanja">
       <div class="container">
         <ol class="breadcrumb">
           <li><a href="index.html">Početna</a></li>
@@ -140,27 +43,23 @@
       </div>
     </nav>
 
-    <section class="hero compact">
+    <section class="hero">
       <div class="container">
         <h1>Zakaži razgovor</h1>
-        <p>Pošalji podatke, a mi ti se javimo u roku od 24 sata sa predlogom termina.</p>
+        <p>Popuni upit, a mi ti se javljamo u roku od 24 sata sa predlogom termina.</p>
       </div>
     </section>
 
-    <section style="padding-top: 8px; padding-bottom: 80px;">
+    <section class="tight">
       <div class="container contact-layout">
-
         <div class="contact-form-wrap">
-
-          <div class="form-success" id="formSuccess">
-            <div style="font-size: 2.5rem; margin-bottom: 12px;">✅</div>
-            <strong style="font-size: 1.1rem; display: block; margin-bottom: 8px;">Poruka je poslata!</strong>
-            <p style="margin: 0; color: #065f46; font-size: 0.95rem;">Javićemo ti se u roku od 24 sata. Ako žuriš, slobodno nas nazovi na <strong>069 251 07 47</strong>.</p>
+          <div class="form-success" id="formSuccess" role="status">
+            <h2>Upit je poslat</h2>
+            <p>Javljamo ti se u roku od 24 sata. Ako ti je hitno, pozovi <a href="tel:+381692510747">069 251 07 47</a>.</p>
           </div>
-          <div class="form-error" id="formError">
-            Došlo je do greške. Pokušaj ponovo ili nas nazovi direktno na <strong>069 251 07 47</strong>.
+          <div class="form-error" id="formError" role="alert">
+            Upit nije poslat. Pokušaj ponovo ili pozovi <a href="tel:+381692510747">069 251 07 47</a>.
           </div>
-
           <form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
             <input type="hidden" name="access_key" value="77b59151-c5c4-4b22-b4b0-2dc615781d6b">
             <input type="hidden" name="subject" value="Nova poruka sa Astro7Spells">
@@ -168,16 +67,16 @@
             <input type="checkbox" name="botcheck" style="display: none;">
 
             <div class="form-group">
-              <label for="paket">Šta te zanima</label>
+              <label for="paket">Koji razgovor želiš</label>
               <select id="paket" name="paket" required>
                 <option value="" disabled selected>Izaberi razgovor</option>
-                <option data-key="uvodno" value="Uvodno tumačenje (30 min) - 1.950 RSD">Uvodno tumačenje, 30 min, 1.950 RSD</option>
-                <option data-key="tranziti" value="Tranziti + prognoza (30 min) - 2.250 RSD">Tranziti i prognoza, 30 min, 2.250 RSD</option>
-                <option data-key="uporedni" value="Uporedni horoskop (45 min) - 2.950 RSD">Uporedni horoskop, 45 min, 2.950 RSD</option>
-                <option data-key="kompletna" value="Kompletna karta (60 min) - 3.950 RSD">Kompletna natalna karta, 60 min, 3.950 RSD</option>
-                <option data-key="premium" value="Premium paket (3 poziva) - 7.950 RSD">Premium paket, 3 razgovora, 7.950 RSD</option>
-                <option data-key="vaucer" value="Imam poklon vaučer">Imam poklon vaučer (kod upiši u poruku)</option>
-                <option data-key="pitanje" value="Nisam siguran / Imam pitanje">Ne znam još, imam pitanje</option>
+                <option data-key="uvodno" value="Uvodno tumačenje (30 min) - 1.950 RSD">Uvodno tumačenje, 30 minuta, 1.950 dinara</option>
+                <option data-key="tranziti" value="Tranziti + prognoza (30 min) - 2.250 RSD">Tranziti i prognoza, 30 minuta, 2.250 dinara</option>
+                <option data-key="uporedni" value="Uporedni horoskop (45 min) - 2.950 RSD">Uporedni horoskop, 45 minuta, 2.950 dinara</option>
+                <option data-key="kompletna" value="Kompletna karta (60 min) - 3.950 RSD">Kompletna natalna karta, 60 minuta, 3.950 dinara</option>
+                <option data-key="premium" value="Premium paket (3 poziva) - 7.950 RSD">Premium paket, 3 razgovora, 7.950 dinara</option>
+                <option data-key="vaucer" value="Imam poklon vaučer">Imam poklon vaučer (upiši kod u poruku)</option>
+                <option data-key="pitanje" value="Nisam siguran / Imam pitanje">Još ne znam, imam pitanje</option>
               </select>
             </div>
 
@@ -189,89 +88,90 @@
               <div class="form-group">
                 <label for="phone">Telefon</label>
                 <input type="tel" id="phone" name="phone" required autocomplete="tel" aria-describedby="phoneHint phoneError" placeholder="npr. 069 251 07 47">
-                <div id="phoneHint" style="font-size: 0.85rem; color: var(--text-muted); margin-top: 6px;">Snežana te zove na ovaj broj.</div>
+                <div class="hint" id="phoneHint">Snežana te zove na ovaj broj.</div>
                 <div id="phoneError" role="alert" style="display: none; font-size: 0.85rem; color: #b91c1c; margin-top: 6px;"></div>
               </div>
             </div>
 
             <div class="form-group">
-              <label for="rodjenje">Datum, vreme i mesto rođenja (opciono)</label>
+              <label for="rodjenje">Datum, vreme i mesto rođenja (nije obavezno)</label>
               <input type="text" id="rodjenje" name="podaci_o_rodjenju" autocomplete="off" placeholder="npr. 15.5.1990. u 14:30, Kraljevo">
-              <div id="rodjenjeHint" style="font-size: 0.85rem; color: var(--text-muted); margin-top: 6px;">Može i kasnije, kad ti se javimo.</div>
+              <div class="hint" id="rodjenjeHint">Možeš da nam ih kažeš i kasnije, kad ti se javimo.</div>
             </div>
 
             <div class="form-row-2">
               <div class="form-group">
-                <label for="datum">Kog dana da te zovemo (opciono)</label>
+                <label for="datum">Dan koji ti odgovara (nije obavezno)</label>
                 <input type="date" id="datum" name="zeljeni_dan_poziva">
               </div>
               <div class="form-group">
-                <label for="email">Mejl (opciono)</label>
+                <label for="email">Mejl (nije obavezno)</label>
                 <input type="email" id="email" name="email" autocomplete="email" placeholder="npr. ana@email.com">
               </div>
             </div>
 
             <div class="form-group">
-              <label for="message">Pitanje ili poruka (opciono)</label>
-              <textarea id="message" name="message" rows="3" placeholder="Šta bi da pitaš Snežanu?"></textarea>
+              <label for="message">Pitanje ili poruka (nije obavezno)</label>
+              <textarea id="message" name="message" rows="3" placeholder="Šta te zanima?"></textarea>
             </div>
 
-            <p class="pay-note"><b>Sada ne plaćaš ništa.</b> Način plaćanja dogovaramo kad ti se javimo, a termin važi kad uplata bude potvrđena.</p>
+            <p class="pay-note"><b>Sada ništa ne plaćaš.</b> Način plaćanja dogovaramo kad ti se javimo. Termin važi kad uplata bude potvrđena.</p>
 
-            <button type="submit" class="btn btn-primary" id="submitBtn" style="width: 100%; justify-content: center;">
+            <button type="submit" class="btn btn-primary" id="submitBtn">
               Pošalji upit
             </button>
           </form>
         </div>
 
-        <div class="contact-info">
-          <div class="contact-card">
-            <div class="contact-icon">📞</div>
-            <div>
-              <h4>Radije zoveš ili pišeš?</h4>
-              <p><a href="tel:+381692510747" style="color: var(--accent); text-decoration: none; font-weight: 600; font-size: 1.1rem;">069 251 07 47</a></p>
-              <p style="font-size: 0.9rem; margin-top: 4px;">Poziv, Viber i WhatsApp</p>
-            </div>
-          </div>
-          <div class="contact-card">
-            <div class="contact-icon">⏱️</div>
-            <div>
-              <h4>Kad se javljamo</h4>
-              <p>Do 24 sata, radnim danima obično i brže</p>
-            </div>
-          </div>
-        </div>
-
+        <aside class="contact-info">
+          <h2>Lakše ti je da pozoveš ili pišeš?</h2>
+          <p class="big-tel"><a href="tel:+381692510747">069 251 07 47</a></p>
+          <ul>
+            <li><a href="https://wa.me/381692510747" target="_blank" rel="noopener">Piši na WhatsApp</a></li>
+            <li><a href="viber://chat?number=%2B381692510747">Piši na Viber</a></li>
+          </ul>
+          <p>Na poruke odgovaramo u roku od 24 sata, a radnim danima obično i ranije.</p>
+        </aside>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="container" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; text-align: left;">
-      <div>
-        <p style="font-weight: 600; margin-bottom: 8px;">Astro7Spells</p>
-        <p style="font-size: 0.85rem;">Besplatna natalna karta sa tumačenjem na srpskom.</p>
+    <div class="container foot">
+      <div class="foot-brand">
+        <p class="logo">Astro7Spells</p>
+        <p>Besplatna natalna karta i razgovor sa astrologom Snežanom.</p>
       </div>
       <div>
-        <p style="font-weight: 600; margin-bottom: 8px;">Usluge</p>
-        <ul style="list-style: none; font-size: 0.85rem; line-height: 2;">
-          <li><a href="kalkulator.html" style="color: var(--text-muted); text-decoration: none;">Besplatna karta</a></li>
-          <li><a href="tumacenje-natalne-karte.html" style="color: var(--text-muted); text-decoration: none;">Tumačenje telefonom</a></li>
-          <li><a href="poklon-vaucer.html" style="color: var(--text-muted); text-decoration: none;">Poklon vaučer</a></li>
-          <li><a href="cenovnik.html" style="color: var(--text-muted); text-decoration: none;">Cenovnik</a></li>
-          <li><a href="kontakt.html" style="color: var(--text-muted); text-decoration: none;">Kontakt</a></li>
+        <p class="foot-h">Na sajtu</p>
+        <ul>
+          <li><a href="kalkulator.html">Besplatna karta</a></li>
+          <li><a href="tumacenje-natalne-karte.html">Razgovor sa Snežanom</a></li>
+          <li><a href="cenovnik.html">Cene</a></li>
+          <li><a href="poklon-vaucer.html">Poklon vaučer</a></li>
         </ul>
       </div>
       <div>
-        <p style="font-weight: 600; margin-bottom: 8px;">Pravno</p>
-        <ul style="list-style: none; font-size: 0.85rem; line-height: 2;">
-          <li><a href="privacy-policy.html" style="color: var(--text-muted); text-decoration: none;">Politika privatnosti</a></li>
-          <li><a href="terms.html" style="color: var(--text-muted); text-decoration: none;">Uslovi korišćenja</a></li>
+        <p class="foot-h">Pročitaj</p>
+        <ul>
+          <li><a href="blog/sta-je-natalna-karta.html">Šta je natalna karta</a></li>
+          <li><a href="blog/kako-izracunati-podznak.html">Kako se računa podznak</a></li>
+          <li><a href="blog/aspekti-u-astrologiji.html">Šta su aspekti</a></li>
+          <li><a href="uporedni-vodic.html">Uporedni vodič</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="foot-h">Kontakt</p>
+        <ul>
+          <li><a href="tel:+381692510747">069 251 07 47</a></li>
+          <li>Poziv, Viber i WhatsApp</li>
+          <li><a href="kontakt.html">Zakaži razgovor</a></li>
         </ul>
       </div>
     </div>
-    <div class="container" style="text-align: center; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border);">
-      <p style="font-size: 0.8rem;">© 2026 Astro7Spells. Sva prava zadržana.</p>
+    <div class="container foot-end">
+      <p>© 2026 Astro7Spells. Sva prava zadržana.</p>
+      <p><a href="privacy-policy.html">Politika privatnosti</a> <a href="terms.html">Uslovi korišćenja</a></p>
     </div>
   </footer>
 
@@ -296,8 +196,8 @@
     try {
       const b = JSON.parse(sessionStorage.getItem('a7_birth') || 'null');
       if (b && b.date && params.get('iz') === 'kalkulator') {
-        document.getElementById('rodjenje').value = b.date + (b.time ? ' u ' + b.time : ', vreme ne znam') + ', ' + b.city;
-        document.getElementById('rodjenjeHint').textContent = 'Preuzeto iz tvoje karte. Proveri da li je tačno.';
+        document.getElementById('rodjenje').value = b.date + (b.time ? ' u ' + b.time : ', ne znam vreme') + ', ' + b.city;
+        document.getElementById('rodjenjeHint').textContent = 'Podaci su iz karte koju ti je kalkulator upravo izračunao. Proveri da li su tačni.';
       }
     } catch (e) {}
 

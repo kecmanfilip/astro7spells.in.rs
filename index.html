@@ -9,7 +9,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-  <meta name="theme-color" content="#dc2626">
+  <meta name="theme-color" content="#17183f">
   <meta name="description" content="Izračunaj natalnu kartu besplatno za 10 sekundi, bez registracije. Astrolog sa 30 godina iskustva tumači tvoju kartu telefonom – od 1.950 RSD.">
   <meta name="keywords" content="besplatna natalna karta, online natalna karta, računanje podznaka, natalna karta srbija, tumačenje natalne karte, astrološka karta">
   <link rel="canonical" href="https://astro7spell.in.rs/">
@@ -19,9 +19,8 @@
   <meta property="og:title" content="Natalna Karta Online Besplatno – Tačan Izračun | Astro7Spells">
   <meta property="og:description" content="Izračunaj natalnu kartu besplatno za 10 sekundi, bez registracije. Astrolog sa 30 godina iskustva tumači tvoju kartu telefonom – od 1.950 RSD.">
   <meta property="og:locale" content="sr_RS">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/gloock-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 
   <script type="application/ld+json">
@@ -117,57 +116,14 @@
   </nav>
 
   <main>
-    <section class="hero compact">
+    <section class="hero home">
       <div class="container">
-        <h1>Besplatna natalna karta online i astrolog koji ti je objasni</h1>
-        <p>Karta je besplatna i gotova odmah. Šta ona znači baš za tebe, objašnjava ti Snežana telefonom.</p>
-      </div>
-    </section>
-
-    <section class="tight after-hero">
-      <div class="container paths">
-        <div class="path">
-          <p class="path-tag">Besplatno</p>
-          <h2>Izračunaj svoju kartu</h2>
-          <ul>
-            <li>Sunce, Mesec i podznak, sa kratkim objašnjenjem</li>
-            <li>Crtež karte, planete, kuće i aspekti</li>
-            <li>Bez registracije</li>
-          </ul>
-          <a href="kalkulator.html" class="btn btn-free">Izračunaj besplatno</a>
-        </div>
-        <div class="path talk">
-          <p class="path-tag">Od 1.950 RSD</p>
-          <h2>Razgovaraj sa Snežanom</h2>
-          <ul>
-            <li>Telefonom, 30 do 60 minuta</li>
-            <li>Tumači tvoju kartu i odgovara na tvoja pitanja</li>
-            <li>Astrologijom se bavi oko 30 godina</li>
-          </ul>
-          <a href="cenovnik.html" class="btn btn-primary">Izaberi razgovor</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="tight">
-      <div class="container">
-        <h2 class="section-title">Kako ide razgovor</h2>
-        <ol class="steps">
-          <li><strong>Pošalješ podatke</strong><span>Telefon i datum, vreme i mesto rođenja. Preko forme, Vibera ili WhatsAppa.</span></li>
-          <li><strong>Dogovorimo termin</strong><span>Javimo ti se u roku od 24 sata i dogovorimo termin i način plaćanja.</span></li>
-          <li><strong>Snežana te zove</strong><span>U dogovoreno vreme prolazite kroz tvoju kartu i tvoja pitanja.</span></li>
-        </ol>
-        <div class="center mt"><a href="kontakt.html" class="btn btn-primary">Zakaži razgovor</a></div>
-      </div>
-    </section>
-
-    <section class="tight">
-      <div class="container">
-        <div class="about">
-          <svg class="astro-wheel" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Ilustracija natalne karte" fill="none" stroke="#7c3aed" stroke-width="1.5" style="display:block;margin:0 auto 16px"><circle cx="60" cy="60" r="56"/><circle cx="60" cy="60" r="46" opacity=".5"/><circle cx="60" cy="60" r="34"/><line x1="94.0" y1="60.0" x2="116.0" y2="60.0"/><line x1="89.4" y1="77.0" x2="108.5" y2="88.0"/><line x1="77.0" y1="89.4" x2="88.0" y2="108.5"/><line x1="60.0" y1="94.0" x2="60.0" y2="116.0"/><line x1="43.0" y1="89.4" x2="32.0" y2="108.5"/><line x1="30.6" y1="77.0" x2="11.5" y2="88.0"/><line x1="26.0" y1="60.0" x2="4.0" y2="60.0"/><line x1="30.6" y1="43.0" x2="11.5" y2="32.0"/><line x1="43.0" y1="30.6" x2="32.0" y2="11.5"/><line x1="60.0" y1="26.0" x2="60.0" y2="4.0"/><line x1="77.0" y1="30.6" x2="88.0" y2="11.5"/><line x1="89.4" y1="43.0" x2="108.5" y2="32.0"/><path d="M60 26 L90 77 L30 77 Z" stroke="#dc2626" opacity=".55"/><line x1="26" y1="60" x2="94" y2="60" stroke="#0891b2" opacity=".55"/></svg>
-          <div>
-            <h2>Ko tumači tvoju kartu</h2>
-            <p class="lead-left">Astrolog Snežana se astrologijom bavi oko 30 godina, kroz lične razgovore sa ljudima koji su dolazili po savet. Razgovor je običan, na srpskom, bez šablona i bez žurbe. <a href="tumacenje-natalne-karte.html">Kako izgleda razgovor</a></p>
+        <div class="txt">
+          <h1>Besplatna natalna karta i razgovor sa astrologom</h1>
+          <p>Kartu izračunaš ovde, besplatno i bez registracije. Šta ona znači za tebe, objašnjava ti astrolog Snežana telefonom.</p>
+          <div class="hero-btns">
+            <a href="kalkulator.html" class="btn btn-free">Izračunaj kartu besplatno</a>
+            <a href="cenovnik.html" class="btn btn-secondary">Razgovor od 1.950 dinara</a>
           </div>
         </div>
       </div>
@@ -175,103 +131,149 @@
 
     <section class="tight">
       <div class="container">
-        <h2 class="section-title">Šta te zanima?</h2>
-        <ul class="pick">
-          <li><a href="kontakt.html?paket=uvodno"><span class="need"><b>Prvi put razgovaram sa astrologom</b><small>Uvodno tumačenje, 30 minuta</small></span><span class="cost">1.950 RSD</span></a></li>
-          <li><a href="kontakt.html?paket=tranziti"><span class="need"><b>Šta me čeka narednih meseci</b><small>Tranziti i prognoza, 30 minuta</small></span><span class="cost">2.250 RSD</span></a></li>
-          <li><a href="kontakt.html?paket=uporedni"><span class="need"><b>Kako se slažem sa partnerom</b><small>Uporedni horoskop, 45 minuta</small></span><span class="cost">2.950 RSD</span></a></li>
-          <li><a href="kontakt.html?paket=kompletna"><span class="need"><b>Želim celu sliku, sve oblasti života</b><small>Kompletna natalna karta, 60 minuta</small></span><span class="cost">3.950 RSD</span></a></li>
-          <li><a href="poklon-vaucer.html"><span class="need"><b>Želim da poklonim tumačenje</b><small>Poklon vaučer stiže mejlom</small></span><span class="cost">od 1.950 RSD</span></a></li>
-        </ul>
-        <p class="center mt"><a href="cenovnik.html" class="btn btn-secondary">Uporedi sve cene</a></p>
+        <h2 class="section-title">Šta je besplatno, a šta se plaća</h2>
+        <div class="paths">
+          <div class="path">
+            <p class="path-tag">Besplatno</p>
+            <h3>Natalna karta</h3>
+            <ul>
+              <li>Znak u kom su ti Sunce, Mesec i podznak</li>
+              <li>Crtež karte, planete, kuće i aspekti</li>
+              <li>Rezultat odmah, na ovom sajtu</li>
+            </ul>
+            <a href="kalkulator.html" class="btn btn-free">Izračunaj kartu besplatno</a>
+          </div>
+          <div class="path talk">
+            <p class="path-tag">Od 1.950 dinara</p>
+            <h3>Razgovor sa Snežanom</h3>
+            <ul>
+              <li>Telefonom, od 30 do 60 minuta</li>
+              <li>Snežana tumači baš tvoju kartu</li>
+              <li>Pitaš šta te zanima i odmah dobijaš odgovor</li>
+            </ul>
+            <a href="cenovnik.html" class="btn btn-primary">Pogledaj cene</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tight band">
+      <div class="container">
+        <h2 class="section-title">Kako se zakazuje razgovor</h2>
+        <ol class="steps">
+          <li><strong>Pošalješ upit</strong><span>Ostaviš ime i telefon i izabereš šta te zanima. Upit te ništa ne košta.</span></li>
+          <li><strong>Dogovorimo termin</strong><span>Javljamo ti se u roku od 24 sata i dogovaramo termin i način plaćanja.</span></li>
+          <li><strong>Snežana te zove</strong><span>U dogovoreno vreme zajedno prolazite kroz tvoju kartu i tvoja pitanja.</span></li>
+        </ol>
+        <div class="center mt"><a href="kontakt.html" class="btn btn-primary">Zakaži razgovor</a></div>
       </div>
     </section>
 
     <section class="tight">
       <div class="container">
-        <h2 class="section-title" style="margin-bottom:24px">Najčešća pitanja</h2>
-        <div class="faq-grid" itemscope itemtype="https://schema.org/FAQPage">
-          <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-            <summary itemprop="name">Šta je natalna karta i zašto je važna?</summary>
-            <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-              <p itemprop="text">Natalna karta je astrološka mapa položaja planeta u trenutku tvog rođenja. Ona otkriva tvoje prirodne talente, izazove, obrasce u odnosima i životne pravce. Za razliku od dnevnog horoskopa koji se odnosi na sve u istom znaku, natalna karta je jedinstvena i lična i nikad se ne menja.</p>
-            </div>
-          </details>
-          <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-            <summary itemprop="name">Šta mi treba za izračunavanje natalne karte?</summary>
-            <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-              <p itemprop="text">Potrebna su tri podatka: tačan datum rođenja, tačno vreme rođenja (sat i minut) i grad rođenja. Tačno vreme je ključno za precizan podznak (Ascendent) i raspored kuća u karti. Ako ne znaš vreme rođenja, označi to u kalkulatoru i dobićeš kartu bez podznaka i kuća.</p>
-            </div>
-          </details>
-          <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-            <summary itemprop="name">Da li je besplatna natalna karta online tačna?</summary>
-            <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-              <p itemprop="text">Da. Astro7Spells koristi Swiss Ephemeris, istu bazu podataka koju koriste profesionalni astrolozi širom sveta. Izračun planeta, podznaka i kuća je astrološki precizan. Ono što besplatna karta ne daje je personalizovano tumačenje koje uključuje kontekst tvog života.</p>
-            </div>
-          </details>
-          <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-            <summary itemprop="name">Koliko košta tumačenje natalne karte u Srbiji?</summary>
-            <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-              <p itemprop="text">Cene variraju od 1.950 RSD za 30-minutno uvodno tumačenje na Astro7Spells, do 12.000 RSD i više kod poznatih astrologa. Naš cenovnik je transparentan: uvodno tumačenje 1.950 RSD, kompletna karta 3.950 RSD, premium paket 7.950 RSD. Sve usluge su telefonski pozivi uživo sa astrologom.</p>
-            </div>
-          </details>
-          <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-            <summary itemprop="name">Koliko često treba čitati natalnu kartu?</summary>
-            <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-              <p itemprop="text">Natalna karta se čita jednom za život, jer se ona ne menja. Međutim, astrolog može analizirati tvoje <strong>tranzite</strong> (trenutni položaj planeta u odnosu na tvoju kartu) koji se menjaju svakih par meseci. Zato mnogi klijenti dolaze na godišnje ili polugodišnje konsultacije za ažuriranje.</p>
-            </div>
-          </details>
-          <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-            <summary itemprop="name">Da li se natalna karta može promeniti?</summary>
-            <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-              <p itemprop="text">Ne, natalna karta je fiksna jer zavisi od trenutka i mesta rođenja. Ono što se menja su <strong>tranziti</strong> (trenutni položaj planeta na nebu) koji stvaraju nove aspekte sa tvojom natalnom kartom. To je ono što astrolozi koriste za predviđanje trenutnih i budućih uticaja.</p>
-            </div>
-          </details>
+        <h2 class="section-title">Šta te zanima?</h2>
+        <ul class="pick">
+          <li><a href="kontakt.html?paket=uvodno"><span class="need"><b>Prvi put razgovaram sa astrologom</b><small>Uvodno tumačenje, 30 minuta</small></span><span class="cost">1.950 din.</span></a></li>
+          <li><a href="kontakt.html?paket=tranziti"><span class="need"><b>Šta me čeka u narednim mesecima</b><small>Tranziti i prognoza, 30 minuta</small></span><span class="cost">2.250 din.</span></a></li>
+          <li><a href="kontakt.html?paket=uporedni"><span class="need"><b>Kako se slažem sa partnerom</b><small>Uporedni horoskop, 45 minuta</small></span><span class="cost">2.950 din.</span></a></li>
+          <li><a href="kontakt.html?paket=kompletna"><span class="need"><b>Želim da čujem sve o svojoj karti</b><small>Kompletna natalna karta, 60 minuta</small></span><span class="cost">3.950 din.</span></a></li>
+          <li><a href="poklon-vaucer.html"><span class="need"><b>Želim da poklonim razgovor</b><small>Poklon vaučer, stiže mejlom</small></span><span class="cost">od 1.950 din.</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="tight dark">
+      <div class="container">
+        <div class="about">
+          <img class="wheel" src="img/krug-noc.svg" width="300" height="300" alt="Crtež natalne karte">
+          <div>
+            <h2>Ko tumači tvoju kartu</h2>
+            <p>Astrolog Snežana se astrologijom bavi oko 30 godina. Razgovarate telefonom, na srpskom i bez žurbe, o tvojoj karti i o onome što tebe zanima.</p>
+            <p><a href="tumacenje-natalne-karte.html">Kako izgleda razgovor</a></p>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="tight">
       <div class="container">
-        <h2 class="section-title" style="margin-bottom:16px">Pročitaj više</h2>
-        <ul class="link-list">
+        <h2 class="section-title">Najčešća pitanja</h2>
+        <div class="faq-grid">
+          <details class="faq-item">
+            <summary>Šta je natalna karta?</summary>
+            <p>Natalna karta je crtež neba u trenutku tvog rođenja. Pokazuje u kom su znaku tada bili Sunce, Mesec i planete i koji se znak rađao na istoku. Horoskop u novinama važi za sve ljude istog znaka, a natalna karta važi samo za tebe i ne menja se.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Šta mi treba za besplatnu kartu?</summary>
+            <p>Datum, vreme i mesto rođenja. Ako ne znaš vreme, označi to u kalkulatoru i dobićeš kartu bez podznaka i kuća, jer se oni bez vremena ne mogu izračunati.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Da li je besplatna karta tačna?</summary>
+            <p>Jeste. Položaje planeta računamo pomoću baze Swiss Ephemeris, koju koriste i profesionalni astrolozi. Besplatna karta daje podatke, a šta oni znače za tvoj život, objašnjava Snežana u razgovoru.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Koliko košta razgovor sa astrologom?</summary>
+            <p>Uvodni razgovor od 30 minuta košta 1.950 dinara, a kompletna natalna karta od 60 minuta 3.950 dinara. Sve cene su u <a href="cenovnik.html">cenovniku</a>.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Koliko često se tumači natalna karta?</summary>
+            <p>Kompletna karta se obično tumači jednom, jer se ne menja. Menjaju se tranziti, to jest trenutni položaj planeta u odnosu na tvoju kartu. Zato se ljudi javljaju ponovo kad ih zanima šta ih čeka u narednih nekoliko meseci.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="tight band">
+      <div class="container">
+        <h2 class="section-title">Pročitaj više</h2>
+        <ul class="link-list mt">
           <li><a href="blog/sta-je-natalna-karta.html">Šta je natalna karta</a></li>
           <li><a href="blog/kako-izracunati-podznak.html">Kako se računa podznak</a></li>
           <li><a href="blog/aspekti-u-astrologiji.html">Šta su aspekti</a></li>
-          <li><a href="automatska-vs-licna-karta.html">Automatska karta ili razgovor</a></li>
-          <li><a href="besplatna-natalna-karta-alternative.html">Besplatni alati za natalnu kartu</a></li>
-          <li><a href="uporedni-vodic.html">Astrolozi u Srbiji, poređenje</a></li>
+          <li><a href="automatska-vs-licna-karta.html">Automatsko tumačenje ili razgovor</a></li>
+          <li><a href="besplatna-natalna-karta-alternative.html">Besplatni kalkulatori natalne karte</a></li>
+          <li><a href="uporedni-vodic.html">Uporedni vodič kroz ponudu u Srbiji</a></li>
         </ul>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="container" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; text-align: left;">
-      <div>
-        <p style="font-weight: 600; margin-bottom: 8px;">Astro7Spells</p>
-        <p style="font-size: 0.85rem;">Besplatna natalna karta sa tumačenjem na srpskom.</p>
+    <div class="container foot">
+      <div class="foot-brand">
+        <p class="logo">Astro7Spells</p>
+        <p>Besplatna natalna karta i razgovor sa astrologom Snežanom.</p>
       </div>
       <div>
-        <p style="font-weight: 600; margin-bottom: 8px;">Usluge</p>
-        <ul style="list-style: none; font-size: 0.85rem; line-height: 2;">
-          <li><a href="kalkulator.html" style="color: var(--text-muted); text-decoration: none;">Besplatna karta</a></li>
-          <li><a href="tumacenje-natalne-karte.html" style="color: var(--text-muted); text-decoration: none;">Tumačenje telefonom</a></li>
-          <li><a href="poklon-vaucer.html" style="color: var(--text-muted); text-decoration: none;">Poklon vaučer</a></li>
-          <li><a href="cenovnik.html" style="color: var(--text-muted); text-decoration: none;">Cenovnik</a></li>
-          <li><a href="kontakt.html" style="color: var(--text-muted); text-decoration: none;">Kontakt</a></li>
+        <p class="foot-h">Na sajtu</p>
+        <ul>
+          <li><a href="kalkulator.html">Besplatna karta</a></li>
+          <li><a href="tumacenje-natalne-karte.html">Razgovor sa Snežanom</a></li>
+          <li><a href="cenovnik.html">Cene</a></li>
+          <li><a href="poklon-vaucer.html">Poklon vaučer</a></li>
         </ul>
       </div>
       <div>
-        <p style="font-weight: 600; margin-bottom: 8px;">Pravno</p>
-        <ul style="list-style: none; font-size: 0.85rem; line-height: 2;">
-          <li><a href="privacy-policy.html" style="color: var(--text-muted); text-decoration: none;">Politika privatnosti</a></li>
-          <li><a href="terms.html" style="color: var(--text-muted); text-decoration: none;">Uslovi korišćenja</a></li>
+        <p class="foot-h">Pročitaj</p>
+        <ul>
+          <li><a href="blog/sta-je-natalna-karta.html">Šta je natalna karta</a></li>
+          <li><a href="blog/kako-izracunati-podznak.html">Kako se računa podznak</a></li>
+          <li><a href="blog/aspekti-u-astrologiji.html">Šta su aspekti</a></li>
+          <li><a href="uporedni-vodic.html">Uporedni vodič</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="foot-h">Kontakt</p>
+        <ul>
+          <li><a href="tel:+381692510747">069 251 07 47</a></li>
+          <li>Poziv, Viber i WhatsApp</li>
+          <li><a href="kontakt.html">Zakaži razgovor</a></li>
         </ul>
       </div>
     </div>
-    <div class="container" style="text-align: center; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border);">
-      <p style="font-size: 0.8rem;">© 2026 Astro7Spells. Sva prava zadržana.</p>
+    <div class="container foot-end">
+      <p>© 2026 Astro7Spells. Sva prava zadržana.</p>
+      <p><a href="privacy-policy.html">Politika privatnosti</a> <a href="terms.html">Uslovi korišćenja</a></p>
     </div>
   </footer>
 

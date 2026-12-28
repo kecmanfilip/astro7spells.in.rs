@@ -12,33 +12,33 @@ function renderChartWithAstroChart(data, containerId) {
   }
 
   // === Global AstroChart styling ===
-  astrology.COLOR_BACKGROUND = '#faf9ff';
-  astrology.POINTS_COLOR = '#1e1b2e';
+  astrology.COLOR_BACKGROUND = '#ffffff';
+  astrology.POINTS_COLOR = '#1f1e42';
   astrology.POINTS_TEXT_SIZE = 10;
   astrology.POINTS_STROKE = 1.2;
-  astrology.SIGNS_COLOR = '#1e1b2e';
+  astrology.SIGNS_COLOR = '#1f1e42';
   astrology.SIGNS_STROKE = 1.5;
-  astrology.CIRCLE_COLOR = '#dc2626';
+  astrology.CIRCLE_COLOR = '#2d2963';
   astrology.CIRCLE_STRONG = 2;
-  astrology.LINE_COLOR = '#dc2626';
-  astrology.CUSPS_FONT_COLOR = '#dc2626';
+  astrology.LINE_COLOR = '#2d2963';
+  astrology.CUSPS_FONT_COLOR = '#55536f';
   astrology.CUSPS_STROKE = 1;
-  astrology.SYMBOL_AXIS_FONT_COLOR = '#dc2626';
+  astrology.SYMBOL_AXIS_FONT_COLOR = '#c8324a';
   astrology.SYMBOL_AXIS_STROKE = 1.6;
 
   // Element boje: Vatra=Crveno, Zemlja=Zeleno, Vazduh=Žuto, Voda=Plavo
-  astrology.COLOR_ARIES     = '#e74c3c'; // Vatra
-  astrology.COLOR_TAURUS    = '#27ae60'; // Zemlja
-  astrology.COLOR_GEMINI    = '#f1c40f'; // Vazduh (žuto)
-  astrology.COLOR_CANCER    = '#3498db'; // Voda
-  astrology.COLOR_LEO       = '#e74c3c'; // Vatra
-  astrology.COLOR_VIRGO     = '#27ae60'; // Zemlja
-  astrology.COLOR_LIBRA     = '#f1c40f'; // Vazduh (žuto)
-  astrology.COLOR_SCORPIO   = '#3498db'; // Voda
-  astrology.COLOR_SAGITTARIUS = '#e74c3c'; // Vatra
-  astrology.COLOR_CAPRICORN = '#27ae60'; // Zemlja
-  astrology.COLOR_AQUARIUS  = '#f1c40f'; // Vazduh (žuto)
-  astrology.COLOR_PISCES    = '#3498db'; // Voda
+  astrology.COLOR_ARIES     = '#f2a08f'; // Vatra
+  astrology.COLOR_TAURUS    = '#a9cfae'; // Zemlja
+  astrology.COLOR_GEMINI    = '#fbd992'; // Vazduh (žuto)
+  astrology.COLOR_CANCER    = '#a3cfe4'; // Voda
+  astrology.COLOR_LEO       = '#f2a08f'; // Vatra
+  astrology.COLOR_VIRGO     = '#a9cfae'; // Zemlja
+  astrology.COLOR_LIBRA     = '#fbd992'; // Vazduh (žuto)
+  astrology.COLOR_SCORPIO   = '#a3cfe4'; // Voda
+  astrology.COLOR_SAGITTARIUS = '#f2a08f'; // Vatra
+  astrology.COLOR_CAPRICORN = '#a9cfae'; // Zemlja
+  astrology.COLOR_AQUARIUS  = '#fbd992'; // Vazduh (žuto)
+  astrology.COLOR_PISCES    = '#a3cfe4'; // Voda
 
   // Rebuild COLORS_SIGNS array with current values to ensure overrides stick
   astrology.COLORS_SIGNS = [
@@ -51,10 +51,10 @@ function renderChartWithAstroChart(data, containerId) {
   // Aspekti: harmonijski = plavo, disharmonijski = crveno
   astrology.ASPECTS = {
     conjunction: { degree: 0,  orbit: 10, color: 'transparent' },
-    sextile:     { degree: 60, orbit: 6,  color: '#3498db' },
-    square:      { degree: 90, orbit: 8,  color: '#e74c3c' },
-    trine:       { degree: 120, orbit: 8, color: '#3498db' },
-    opposition:  { degree: 180, orbit: 10, color: '#e74c3c' }
+    sextile:     { degree: 60, orbit: 6,  color: '#2f7fa8' },
+    square:      { degree: 90, orbit: 8,  color: '#c8324a' },
+    trine:       { degree: 120, orbit: 8, color: '#2f7fa8' },
+    opposition:  { degree: 180, orbit: 10, color: '#c8324a' }
   };
 
   // === Oznake pored planeta: ceo stepen i ℞ za retrogradne ===

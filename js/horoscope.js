@@ -1,5 +1,5 @@
 import { attachPlaceSearch, resolvePlace } from './place-search.js';
-import { signs as zodiacSigns, signsIn, sun as sunText, moon as moonText, asc as ascText } from './znaci.js';
+import { signs as zodiacSigns, signsIn, signGlyphs } from './znaci.js';
 
 const planetNames = {
   Sun: 'Sunce', Moon: 'Mesec', Mercury: 'Merkur', Venus: 'Venera',
@@ -14,7 +14,7 @@ const aspectNames = {
   opposition: 'Opozicija',
   trine: 'Trigon',
   square: 'Kvadrat',
-  sextile: 'Seksil',
+  sextile: 'Sekstil',
 };
 
 const aspectMeaning = {
@@ -356,8 +356,10 @@ function row(name, value) {
   return '<div class="planet-item"><div class="name">' + name + '</div><div class="value">' + value + '</div></div>';
 }
 
-function big(label, title, text) {
-  return '<article class="big3-card"><p class="big3-label">' + label + '</p><h3>' + title + '</h3><p>' + text + '</p></article>';
+function big(i, title, label, note) {
+  return '<article class="big3-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    (i === null ? '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>' : '<path d="' + signGlyphs[i] + '"/>') +
+    '</svg><h3>' + title + '</h3><p class="big3-label">' + label + '</p>' + (note ? '<small>' + note + '</small>' : '') + '</article>';
 }
 
 function renderResults(input, planetData, cusps, ascendant, mc, aspects, moonOther) {
@@ -367,14 +369,14 @@ function renderResults(input, planetData, cusps, ascendant, mc, aspects, moonOth
   $('res-sub').textContent = input.day + '. ' + MONTHS[input.month - 1] + ' ' + input.year + '.' +
     (noTime ? '' : ' u ' + pad(input.hour) + ':' + pad(input.minute)) + ', ' + input.place.name;
 
-  // 1. Tri najvažnije stvari, rečima
-  let html = big('Ono što te pokreće', 'Sunce u ' + signsIn[sunI], sunText[sunI]);
+  // 1. Tri najvažnija mesta u karti
+  let html = big(sunI, 'Sunce u ' + signsIn[sunI], 'tvoj horoskopski znak');
   html += moonOther
-    ? big('Kako osećaš', 'Mesec u ' + signsIn[moonOther[0]] + ' ili ' + signsIn[moonOther[1]], 'Tog dana je Mesec prešao iz jednog znaka u drugi. Bez vremena rođenja ne može da se kaže koji je tvoj.')
-    : big('Kako osećaš', 'Mesec u ' + signsIn[moonI], moonText[moonI]);
+    ? big(moonOther[0], 'Mesec u ' + signsIn[moonOther[0]] + ' ili ' + signsIn[moonOther[1]], 'tvoja osećanja', 'Mesec je tog dana prešao iz jednog znaka u drugi, pa nam za tačan znak treba vreme rođenja.')
+    : big(moonI, 'Mesec u ' + signsIn[moonI], 'tvoja osećanja');
   html += noTime
-    ? big('Kako te drugi vide', 'Podznak: treba vreme', 'Podznak se menja otprilike na svaka dva sata. Vreme rođenja piše u izvodu iz matične knjige rođenih ili na otpusnoj listi iz porodilišta.')
-    : big('Kako te drugi vide', 'Podznak ' + zodiacSigns[ascI], ascText[ascI]);
+    ? big(null, 'Podznak', 'nije izračunat', 'Za podznak nam treba vreme rođenja. Često piše na otpusnoj listi iz porodilišta ili u izvodu iz matične knjige rođenih.')
+    : big(ascI, 'Podznak ' + zodiacSigns[ascI], 'kako te drugi vide');
   $('big3').innerHTML = html;
 
   // 2. Detalji, zatvoreni dok ih neko ne otvori
