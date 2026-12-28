@@ -41,7 +41,8 @@ body {
 }
 
 /* ===== Nav ===== */
-nav {
+/* Samo glavni meni. Putanja stranice (breadcrumb) je isto <nav>, ali ne sme da se lepi preko menija. */
+body > nav {
   padding: 20px 0;
   border-bottom: 1px solid var(--border);
   position: sticky;
@@ -773,7 +774,6 @@ tbody tr:last-child td {
 
 /* ===== Mobile ===== */
 @media (max-width: 640px) {
-  .nav-links { display: none; }
   .nav-cta { padding: 6px 14px; font-size: 0.8rem; }
   .hero { padding: 60px 0 40px; }
   .hero-btns { flex-direction: column; }
@@ -794,4 +794,186 @@ tbody tr:last-child td {
   .faq-item > div, .faq-item > p { padding: 0 20px 16px; }
   th, td { padding: 10px 12px; font-size: 0.85rem; }
   .aspects-grid { grid-template-columns: 1fr; }
+}
+
+/* =====================================================================
+ * Jasniji sajt (decembar 2026)
+ * Boje imaju značenje: ljubičasto = besplatno, crveno = razgovor sa Snežanom.
+ * ===================================================================== */
+html { scroll-padding-top: 96px; }
+.nav-links a[aria-current="page"] { color: var(--text); font-weight: 700; }
+
+button.btn { font-family: inherit; }
+.btn-free { background: var(--accent); color: #fff; box-shadow: 0 4px 20px rgba(124,58,237,0.22); }
+.btn-free:hover { background: #6d28d9; transform: translateY(-2px); }
+.btn:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.hero.compact { padding: 48px 0 28px; }
+.hero.compact h1 { margin-bottom: 14px; }
+.hero.compact p { margin-bottom: 0; }
+.hero.compact::after { display: none; }
+main section.tight { padding: 48px 0; }
+main section.after-hero { padding-top: 8px; }
+.narrow { max-width: 760px; margin: 0 auto; }
+.lead-left { color: var(--text-muted); line-height: 1.7; }
+.lead-left a { color: var(--accent); font-weight: 600; }
+
+/* Dva puta: besplatno ili razgovor */
+.paths { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 920px; margin: 0 auto; }
+.path { background: var(--surface); border: 1px solid var(--border); border-top: 5px solid var(--accent); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+.path.talk { border-top-color: var(--accent-red); }
+.path-tag { font-weight: 700; font-size: 0.95rem; color: var(--accent); margin-bottom: 4px; }
+.path.talk .path-tag { color: var(--accent-red); }
+.path h2 { font-size: 1.45rem; line-height: 1.25; margin-bottom: 12px; }
+.path ul { list-style: none; margin-bottom: 22px; flex: 1; }
+.path li { position: relative; padding: 5px 0 5px 26px; color: var(--text-muted); }
+.path li::before { content: '✓'; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+.path.talk li::before { color: var(--accent-red); }
+.path .btn { width: 100%; justify-content: center; }
+
+/* Koraci */
+.steps { list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 920px; margin: 28px auto 0; }
+.steps li { counter-increment: s; position: relative; padding-left: 52px; }
+.steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 38px; height: 38px; border-radius: 50%; background: var(--accent-red); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.steps strong { display: block; margin-bottom: 4px; font-size: 1.05rem; }
+.steps span { color: var(--text-muted); font-size: 0.97rem; }
+.center { text-align: center; }
+.mt { margin-top: 28px; }
+
+/* Izbor razgovora */
+.pick { list-style: none; max-width: 760px; margin: 28px auto 0; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+.pick li + li { border-top: 1px solid var(--border); }
+.pick a { display: flex; align-items: center; gap: 16px; padding: 16px 22px; color: var(--text); text-decoration: none; min-height: 64px; }
+.pick a:hover { background: var(--surface-hover); }
+.pick .need { flex: 1; }
+.pick .need b { display: block; }
+.pick .need small { color: var(--text-muted); font-size: 0.9rem; }
+.pick .cost { font-weight: 700; white-space: nowrap; color: var(--accent-red); }
+
+/* Snežana */
+.about { display: flex; gap: 28px; align-items: center; max-width: 760px; margin: 0 auto; }
+.about svg { flex: 0 0 auto; margin: 0 !important; }
+.about h2 { font-size: 1.6rem; margin-bottom: 8px; }
+.link-list { list-style: none; max-width: 760px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 28px; }
+.link-list a { display: block; padding: 10px 0; color: var(--accent); font-weight: 500; }
+
+/* Kalkulator */
+.calc-box .field { border: 0; margin: 0 0 22px; padding: 0; min-width: 0; }
+.calc-box .field > legend, .calc-box .field > label { display: block; font-weight: 700; font-size: 1.05rem; color: var(--text); margin-bottom: 8px; padding: 0; }
+.calc-box .sub { display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 4px; }
+.calc-box input[type=text], .calc-box select { width: 100%; min-height: 52px; padding: 12px 14px; font: inherit; font-size: 17px; color: var(--text); background: #faf9ff; border: 1px solid rgba(124,58,237,0.3); border-radius: 12px; }
+.calc-box input[type=text]:focus, .calc-box select:focus { outline: 3px solid rgba(124,58,237,0.25); border-color: var(--accent); }
+.calc-box .d3 { display: grid; grid-template-columns: 1fr 1.7fr 1.2fr; gap: 10px; }
+.calc-box .d2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.calc-box .d2[hidden] { display: none; }
+.has-error input[type=text], .has-error select { border-color: var(--accent-red-hover); }
+.err { color: var(--accent-red-hover); font-size: 0.92rem; font-weight: 600; margin-top: 8px; }
+.calc-box .field > label.tick { display: flex; font-weight: 500; font-size: 1rem; margin-bottom: 0; align-items: center; gap: 10px; margin-top: 10px; min-height: 32px; cursor: pointer; }
+.tick input { width: 20px; height: 20px; accent-color: var(--accent); }
+.hint { font-size: 0.9rem; color: var(--text-muted); margin-top: 6px; }
+.place-wrap { position: relative; }
+.place-list { position: absolute; z-index: 50; left: 0; right: 0; top: calc(100% + 4px); background: #fff; border: 1px solid rgba(124,58,237,0.3); border-radius: 12px; box-shadow: var(--shadow-lg); max-height: 330px; overflow-y: auto; }
+.place-opt { padding: 12px 16px; cursor: pointer; display: flex; justify-content: space-between; gap: 12px; }
+.place-opt span { color: var(--text-muted); font-size: 0.88rem; }
+.place-opt:hover, .place-opt[aria-selected=true] { background: var(--bg); }
+.place-none { padding: 14px 16px; color: var(--text-muted); font-size: 0.92rem; }
+.calc-box button[type=submit] { width: 100%; justify-content: center; font-family: inherit; min-height: 54px; }
+.calc-box button[disabled] { opacity: 0.7; cursor: progress; }
+.source { font-size: 0.78rem; color: var(--text-muted); text-align: center; margin-top: 14px; }
+
+/* Rezultat */
+.results { max-width: 860px; margin: 40px auto 0; scroll-margin-top: 90px; }
+.results:focus { outline: none; }
+.res-title { font-size: 1.9rem; text-align: center; }
+.res-sub { text-align: center; color: var(--text-muted); margin-bottom: 24px; }
+.big3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.big3-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
+.big3-label { font-size: 0.9rem; font-weight: 600; color: var(--accent); }
+.big3-card h3 { font-size: 1.3rem; margin: 2px 0 8px; }
+.big3-card p:last-child { color: var(--text-muted); line-height: 1.6; }
+.res-note { text-align: center; color: var(--text-muted); font-size: 0.93rem; max-width: 600px; margin: 18px auto 28px; }
+.offer { background: #fff5f5; border: 1px solid rgba(220,38,38,0.22); border-radius: var(--radius); padding: 28px; text-align: center; margin-bottom: 28px; }
+.offer h3 { font-size: 1.45rem; margin-bottom: 8px; }
+.offer p { color: var(--text-muted); max-width: 540px; margin: 0 auto 14px; }
+.offer .offer-price { color: var(--text); font-weight: 700; }
+.offer-alt { display: flex; gap: 8px 22px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
+.offer-alt a { color: var(--accent); font-weight: 600; padding: 8px 0; }
+.chart-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; margin-bottom: 16px; box-shadow: var(--shadow); }
+.chart-card h3 { font-size: 1.2rem; margin-bottom: 6px; }
+#chart-visual svg { display: block; width: 100%; max-width: 540px; height: auto; margin: 8px auto 0; }
+.more { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 12px; }
+.more[hidden] { display: none; }
+.more summary { cursor: pointer; padding: 18px 48px 18px 22px; font-weight: 600; position: relative; list-style: none; }
+.more summary::-webkit-details-marker { display: none; }
+.more summary::after { content: '+'; position: absolute; right: 22px; top: 50%; transform: translateY(-50%); font-size: 1.4rem; font-weight: 300; color: var(--accent); }
+.more[open] summary::after { content: '−'; }
+.more-body { padding: 0 22px 22px; }
+.more-body > p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 14px; }
+.results .planet-item { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 12px 16px; }
+.results .planet-item .name { text-transform: none; letter-spacing: 0; font-size: 0.95rem; }
+.results .planet-item .value { margin: 0; color: var(--text); font-size: 0.98rem; white-space: nowrap; }
+.results .planet-item abbr { text-decoration: none; color: var(--accent); }
+.results .planet-grid { grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 8px; }
+.results .aspect-symbol { background: var(--accent); }
+.results .aspect-planets span { color: var(--text-muted); font-weight: 400; }
+
+/* Cenovnik */
+.price-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 1050px; margin: 0 auto; }
+.price-list .price-card { padding: 26px 24px; }
+.price-list .price-card h2 { font-size: 1.25rem; margin-bottom: 4px; }
+.price-list .for { font-weight: 600; color: var(--accent-red); margin-bottom: 14px; min-height: 3.2em; }
+.price-list .price { text-align: left; font-size: 2.1rem; }
+.price-list .price-note { text-align: left; margin: 6px 0 14px; }
+.price-list .price-features { margin-bottom: 18px; }
+.price-list .price-features li { padding: 5px 0 5px 26px; }
+.price-list .wide { grid-column: span 2; }
+.price-card .badge.start { left: 24px; transform: none; text-transform: none; letter-spacing: 0; font-size: 0.82rem; }
+.freeline { text-align: center; margin: 0 auto 28px; color: var(--text-muted); }
+.freeline a { color: var(--accent); font-weight: 600; }
+
+/* Kontakt */
+.contact-form-wrap .form-group label { text-transform: none; letter-spacing: 0; font-size: 1rem; color: var(--text); }
+.pay-note { background: var(--bg); border-radius: 12px; padding: 14px 16px; font-size: 0.95rem; color: var(--text-muted); margin-bottom: 18px; }
+.pay-note b { color: var(--text); }
+
+@media (max-width: 860px) {
+  .big3 { grid-template-columns: 1fr; }
+  .price-list { grid-template-columns: 1fr 1fr; }
+  .steps { grid-template-columns: 1fr; gap: 18px; max-width: 560px; }
+}
+@media (max-width: 640px) {
+  main table { display: block; overflow-x: auto; }
+  /* Meni na telefonu: četiri vidljive stavke umesto skrivenih */
+  body > nav { position: static; padding: 12px 0 0; }
+  .nav-inner { flex-wrap: wrap; row-gap: 6px; }
+  .nav-links { display: flex; order: 3; width: 100%; gap: 0; justify-content: space-between; }
+  .nav-links li:first-child.home { display: none; }
+  .nav-links a { display: block; padding: 11px 0; font-size: 0.95rem; color: var(--text); }
+  .nav-links a[aria-current="page"] { box-shadow: inset 0 -3px 0 var(--accent-red); }
+  html { scroll-padding-top: 16px; }
+
+  .hero.compact { padding: 26px 0 18px; }
+  .hero.compact h1 { font-size: 1.75rem; letter-spacing: -0.5px; margin-bottom: 10px; }
+  .hero.compact p { font-size: 1.02rem; }
+  main section.tight { padding: 36px 0; }
+  main section.after-hero { padding-top: 4px; }
+  .section-title { font-size: 1.55rem; }
+  .paths { grid-template-columns: 1fr; gap: 14px; }
+  .path { padding: 18px 20px 20px; }
+  .path h2 { font-size: 1.25rem; margin-bottom: 6px; }
+  .path ul { margin-bottom: 14px; }
+  .path li { padding: 3px 0 3px 24px; font-size: 0.97rem; }
+  .pick a { padding: 14px 16px; gap: 12px; }
+  .about { flex-direction: column; text-align: center; gap: 14px; }
+  .link-list { grid-template-columns: 1fr; }
+  .calc-box { padding: 22px 18px; }
+  .results { margin-top: 28px; scroll-margin-top: 12px; }
+  .chart-card { padding: 18px 12px; }
+  .offer { padding: 24px 18px; }
+  .results .planet-grid { grid-template-columns: 1fr; }
+  .results .planet-item .name { font-size: 0.9rem; }
+  .more-body { padding: 0 14px 16px; }
+  .price-list { grid-template-columns: 1fr; gap: 24px; }
+  .price-list .wide { grid-column: auto; }
+  .price-list .for { min-height: 0; }
 }

@@ -1,7 +1,7 @@
 // Adapter: konvertuje Swiss Ephemeris podatke u AstroChart format
 // AstroChart: https://github.com/Kibo/AstroChart (MIT License)
 
-function renderChartWithAstroChart(data, containerId, degreeTexts) {
+function renderChartWithAstroChart(data, containerId) {
   const container = document.getElementById(containerId);
   if (!container) return;
   container.innerHTML = '';
@@ -14,7 +14,7 @@ function renderChartWithAstroChart(data, containerId, degreeTexts) {
   // === Global AstroChart styling ===
   astrology.COLOR_BACKGROUND = '#faf9ff';
   astrology.POINTS_COLOR = '#1e1b2e';
-  astrology.POINTS_TEXT_SIZE = 8;
+  astrology.POINTS_TEXT_SIZE = 10;
   astrology.POINTS_STROKE = 1.2;
   astrology.SIGNS_COLOR = '#1e1b2e';
   astrology.SIGNS_STROKE = 1.5;
@@ -57,16 +57,14 @@ function renderChartWithAstroChart(data, containerId, degreeTexts) {
     opposition:  { degree: 180, orbit: 10, color: '#e74c3c' }
   };
 
-  // === Monkey-patch degree labels to show minutes ===
-  const originalText = astrology.SVG.prototype.text;
-  astrology.SVG.prototype.text = function(text, x, y, size, color) {
-    if (degreeTexts && size === astrology.POINTS_TEXT_SIZE && /^\d{1,2}$/.test(String(text))) {
-      const replacement = degreeTexts[String(text)];
-      if (replacement) {
-        text = replacement;
-      }
-    }
-    return originalText.call(this, text, x, y, size, color);
+  // === Oznake pored planeta: ceo stepen i ℞ za retrogradne ===
+  // Biblioteka upisuje i slova dostojanstva (r, d, e), koja početniku ništa ne znače.
+  const originalPosition = astrology.utils.getDescriptionPosition;
+  astrology.utils.getDescriptionPosition = function (point, texts) {
+    const p = data.planets[point.name];
+    const label = p ? [Math.floor(p[0] % 30) + '°'] : [texts[0]];
+    if (texts[1] === 'R') label.push('℞');
+    return originalPosition.call(this, point, label);
   };
 
   // === Chart data ===
@@ -76,19 +74,26 @@ function renderChartWithAstroChart(data, containerId, degreeTexts) {
   };
 
   // === Render ===
-  console.log("CHART INIT - Colors array:", astrology.COLORS_SIGNS);
-  console.log("CHART INIT - Planet payload:", chartData.planets);
-  console.log("CHART INIT - Cusps payload:", chartData.cusps);
   const chart = new astrology.Chart(containerId, 520, 520);
   const radix = chart.radix(chartData);
   radix.aspects();
 
-  // === Restore original text function ===
-  astrology.SVG.prototype.text = originalText;
+  astrology.utils.getDescriptionPosition = originalPosition;
 
   // === Post-render custom elements ===
   const svg = container.querySelector('svg');
   if (svg) {
+    // Crtež se prilagođava širini ekrana
+    svg.setAttribute('viewBox', '0 0 520 520');
+    svg.removeAttribute('width');
+    svg.removeAttribute('height');
+    svg.removeAttribute('style');
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', 'Crtež natalne karte');
+    if (data.noTime) {
+      // Bez vremena rođenja nema kuća ni podznaka, pa se te linije ne crtaju
+      svg.querySelectorAll('[id$="-cusps"], [id$="-axis"]').forEach(function (el) { el.remove(); });
+    }
     // 1. Zodiac color fallback
     const colorMap = {
       'astrology-sign-0': astrology.COLOR_ARIES,
@@ -110,45 +115,6 @@ function renderChartWithAstroChart(data, containerId, degreeTexts) {
         el.setAttribute('fill', color);
         el.style.fill = color;
       }
-    }
-
-    // 2. Large axis labels (As, Ds, Mc, Ic)
-    const shift = radix.shift || 0;
-    const g = radix.radius + radix.radius / astrology.INNER_CIRCLE_RADIUS_RATIO / 4;
-    const axisLabels = [
-      { text: 'As', deg: chartData.cusps[0] + shift, r: g + 20 },
-      { text: 'Ds', deg: chartData.cusps[6] + shift, r: g + 2 },
-      { text: 'Ic', deg: chartData.cusps[3] - 2 + shift, r: g + 10 },
-      { text: 'Mc', deg: chartData.cusps[9] + 2 + shift, r: g + 10 },
-    ];
-    axisLabels.forEach(label => {
-      const pos = astrology.utils.getPointPosition(radix.cx, radix.cy, label.r, label.deg);
-      const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-      text.setAttribute('x', pos.x);
-      text.setAttribute('y', pos.y);
-      text.setAttribute('text-anchor', 'middle');
-      text.setAttribute('dominant-baseline', 'central');
-      text.setAttribute('font-size', '18');
-      text.setAttribute('font-weight', 'bold');
-      text.setAttribute('fill', '#dc2626');
-      text.setAttribute('font-family', 'Inter, sans-serif');
-      text.textContent = label.text;
-      svg.appendChild(text);
-    });
-
-    // 3. Pars Fortunae glyph (⊕)
-    if (data.fortune !== undefined) {
-      const fPos = astrology.utils.getPointPosition(radix.cx, radix.cy, radix.pointRadius, data.fortune + shift);
-      const fText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-      fText.setAttribute('x', fPos.x);
-      fText.setAttribute('y', fPos.y);
-      fText.setAttribute('text-anchor', 'middle');
-      fText.setAttribute('dominant-baseline', 'central');
-      fText.setAttribute('font-size', '16');
-      fText.setAttribute('fill', '#7c3aed');
-      fText.setAttribute('font-weight', '600');
-      fText.textContent = '⊕';
-      svg.appendChild(fText);
     }
   }
 }

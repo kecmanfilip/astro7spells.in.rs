@@ -1,10 +1,5 @@
-import { cities } from './cities.js';
-
-const zodiacSigns = [
-  'Ovan', 'Bik', 'Blizanci', 'Rak', 'Lav',
-  'Devica', 'Vaga', 'Škorpija', 'Strelac',
-  'Jarac', 'Vodolija', 'Ribe'
-];
+import { attachPlaceSearch, resolvePlace } from './place-search.js';
+import { signs as zodiacSigns, signsIn, sun as sunText, moon as moonText, asc as ascText } from './znaci.js';
 
 const planetNames = {
   Sun: 'Sunce', Moon: 'Mesec', Mercury: 'Merkur', Venus: 'Venera',
@@ -22,6 +17,17 @@ const aspectNames = {
   sextile: 'Seksil',
 };
 
+const aspectMeaning = {
+  conjunction: 'deluju zajedno i pojačavaju se',
+  opposition: 'vuku na dve strane i traže ravnotežu',
+  trine: 'lako se slažu, prirodan dar',
+  square: 'trenje koje tera na promenu',
+  sextile: 'prilika, ako je iskoristiš',
+};
+
+const houseTopics = ['ti i izgled', 'novac', 'komunikacija, braća i sestre', 'dom i porodica', 'ljubav i deca', 'posao i zdravlje',
+  'partner i brak', 'zajednički novac i krize', 'putovanja i učenje', 'karijera', 'prijatelji i planovi', 'ono što krijemo'];
+
 const aspectSymbols = {
   conjunction: '☌',
   opposition: '☍',
@@ -37,8 +43,12 @@ function getZodiac(degree) {
   return `${zodiacSigns[idx]} ${deg}°${min.toString().padStart(2, "0")}'`;
 }
 
+function signIndex(degree) {
+  return Math.floor(degree / 30) % 12;
+}
+
 function getZodiacSign(degree) {
-  return zodiacSigns[Math.floor(degree / 30) % 12];
+  return zodiacSigns[signIndex(degree)];
 }
 
 // Planet ID mapping for Swiss Ephemeris numeric IDs
@@ -53,17 +63,32 @@ const HouseSystemPlacidus = 'P';
 
 let sweInstance = null;
 let sweReady = false;
+let swePromise = null;
 
 async function getSwe() {
   if (sweInstance && sweReady) return sweInstance;
   if (!window.SwissEphemeris) {
     throw new Error('Swiss Ephemeris nije učitan.');
   }
-  sweInstance = new window.SwissEphemeris();
-  await sweInstance.init();
-  await sweInstance.loadStandardEphemeris();
-  sweReady = true;
-  return sweInstance;
+  if (!swePromise) {
+    swePromise = (async function () {
+      const swe = new window.SwissEphemeris();
+      await swe.init();
+      // Precizne tabele stižu sa jsDelivr-a. Ako ne stignu, biblioteka računa ugrađenom metodom
+      // (razlika je ispod lučnog minuta), samo Hiron izostane.
+      try {
+        await Promise.race([
+          swe.loadStandardEphemeris(),
+          new Promise(function (_, no) { window.setTimeout(function () { no(new Error('spora veza')); }, 12000); })
+        ]);
+      } catch (e) { console.warn('Tabele nisu učitane, računam ugrađenom metodom.', e); }
+      sweInstance = swe;
+      sweReady = true;
+      return swe;
+    })();
+    swePromise.catch(function () { swePromise = null; });
+  }
+  return swePromise;
 }
 
 // === TIMEZONE CONVERSION ===
@@ -108,40 +133,89 @@ function localToUTC(year, month, day, hour, minute, timeZone) {
   return new Date(utcTimestamp);
 }
 
-function populateCities() {
-  const select = document.getElementById('city');
-  if (!select) return;
-  select.innerHTML = '<option value="" disabled selected>Izaberi grad</option>';
-  cities.forEach(c => {
-    const opt = document.createElement('option');
-    opt.value = JSON.stringify({ lat: c.lat, lon: c.lon, tz: c.tz });
-    opt.textContent = c.name;
-    select.appendChild(opt);
-  });
-  const manual = document.createElement('option');
-  manual.value = 'manual';
-  manual.textContent = 'Drugo mesto (ručno unesi koordinate)';
-  select.appendChild(manual);
+// === FORMA ===
+const $ = function (id) { return document.getElementById(id); };
+const MONTHS = ['januar', 'februar', 'mart', 'april', 'maj', 'jun', 'jul', 'avgust', 'septembar', 'oktobar', 'novembar', 'decembar'];
+const pad = function (n) { return String(n).padStart(2, '0'); };
+
+function setError(group, msg) {
+  const box = $('err-' + group);
+  box.textContent = msg || '';
+  box.hidden = !msg;
+  box.closest('.field').classList.toggle('has-error', !!msg);
+}
+
+function num(id) {
+  const v = $(id).value.trim();
+  return /^\d+$/.test(v) ? parseInt(v, 10) : NaN;
+}
+
+// Vraća podatke ili null, a uz svako pogrešno polje ispiše šta treba popraviti.
+async function readForm() {
+  const day = num('birth-day'), month = num('birth-month'), year = num('birth-year');
+  const noTime = $('no-time').checked;
+  const hour = noTime ? 12 : num('birth-hour'), minute = noTime ? 0 : num('birth-minute');
+  let bad = null;
+  function fail(group, id, msg) { setError(group, msg); if (!bad) bad = id; }
+  ['date', 'time', 'place'].forEach(function (g) { setError(g, ''); });
+
+  const thisYear = new Date().getFullYear();
+  if (isNaN(day) || isNaN(month) || isNaN(year)) {
+    fail('date', isNaN(day) ? 'birth-day' : isNaN(month) ? 'birth-month' : 'birth-year', 'Upiši dan, mesec i godinu rođenja.');
+  } else if (year < 1900 || year > thisYear) {
+    fail('date', 'birth-year', 'Godina treba da ima četiri cifre, npr. 1990.');
+  } else if (day < 1 || day > new Date(year, month, 0).getDate()) {
+    fail('date', 'birth-day', 'Taj dan ne postoji u izabranom mesecu.');
+  } else if (new Date(year, month - 1, day) > new Date()) {
+    fail('date', 'birth-day', 'Datum rođenja je u budućnosti.');
+  }
+  if (!noTime && (isNaN(hour) || isNaN(minute) || hour > 23 || minute > 59)) {
+    fail('time', isNaN(hour) || hour > 23 ? 'birth-hour' : 'birth-minute', 'Upiši sat od 0 do 23 i minute od 0 do 59, ili označi da ne znaš vreme.');
+  }
+  const place = await resolvePlace($('city'));
+  if (!place) fail('place', 'city', $('city').value.trim() ? 'Izaberi mesto iz liste koja se pojavi dok kucaš.' : 'Upiši mesto rođenja.');
+
+  if (bad) { $(bad).focus(); return null; }
+  return { day, month, year, hour, minute, noTime, place };
 }
 
 function init() {
-  populateCities();
+  const form = $('calc-form');
+  if (!form) return;
+  attachPlaceSearch($('city'), $('city-list'));
 
-  const citySelect = document.getElementById('city');
-  if (citySelect) {
-    citySelect.addEventListener('change', (e) => {
-      const el = document.getElementById('manual-coords');
-      if (el) el.style.display = e.target.value === 'manual' ? 'grid' : 'none';
-    });
-  }
+  // Kad neko krene da popunjava, tiho pripremi proračun da rezultat stigne odmah.
+  form.addEventListener('focusin', function () { getSwe().catch(function () {}); }, { once: true });
 
-  const form = document.getElementById('calc-form');
-  if (form) {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      calculateChart();
-    });
-  }
+  $('no-time').addEventListener('change', function () {
+    $('time-inputs').hidden = this.checked;
+    $('no-time-note').hidden = !this.checked;
+    setError('time', '');
+  });
+  $('city').addEventListener('a7place', function () { setError('place', ''); });
+  // Čim neko ispravi polje, poruka o grešci nestaje
+  form.addEventListener('input', function (e) {
+    const box = e.target.closest('.field') && e.target.closest('.field').querySelector('.err');
+    if (box && !box.hidden) setError(box.id.replace('err-', ''), '');
+  });
+  // Na telefonu podigni polje za mesto, da lista ne ostane iza tastature
+  $('city').addEventListener('focus', function () {
+    if (window.matchMedia('(max-width: 640px)').matches) this.closest('.field').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  // Posle dve cifre pređi na sledeće polje
+  [['birth-day', 'birth-month'], ['birth-hour', 'birth-minute']].forEach(function (p) {
+    $(p[0]).addEventListener('input', function () { if (/^\d{2}$/.test(this.value)) $(p[1]).focus(); });
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    calculateChart();
+  });
+  $('calc-again').addEventListener('click', function () {
+    form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    $('birth-day').focus({ preventScroll: true });
+  });
 }
 
 // === PARS FORTUNAE ===
@@ -173,38 +247,16 @@ function getHouseOfDegree(deg, cusps) {
 }
 
 async function calculateChart() {
+  const btn = $('calc-submit');
+  const input = await readForm();
+  if (!input) return;
+  const { day, month, year, hour, minute, noTime, place } = input;
+  const lat = place.lat, lon = place.lon, timeZone = place.tz;
+  btn.disabled = true;
+  btn.textContent = 'Računam tvoju kartu...';
+  setError('calc', '');
   try {
     const swe = await getSwe();
-
-    const name = document.getElementById('name').value.trim() || 'Korisnik';
-    const day = parseInt(document.getElementById('birth-day').value, 10);
-    const month = parseInt(document.getElementById('birth-month').value, 10);
-    const year = parseInt(document.getElementById('birth-year').value, 10);
-    const hour = parseInt(document.getElementById('birth-hour').value, 10);
-    const minute = parseInt(document.getElementById('birth-minute').value, 10);
-    const cityVal = document.getElementById('city').value;
-
-    if (!day || !month || !year || isNaN(hour) || isNaN(minute) || !cityVal) {
-      alert('Molimo popunite sva obavezna polja.');
-      return;
-    }
-
-    let lat, lon, timeZone;
-    if (cityVal === 'manual') {
-      lat = parseFloat(document.getElementById('lat').value);
-      lon = parseFloat(document.getElementById('lon').value);
-      const tzOffset = parseFloat(document.getElementById('tz-offset')?.value || '0');
-      if (isNaN(lat) || isNaN(lon)) {
-        alert('Molimo unesite validne koordinate.');
-        return;
-      }
-      timeZone = `Etc/GMT${tzOffset <= 0 ? '+' : '-'}${Math.abs(Math.round(tzOffset))}`;
-    } else {
-      const coords = JSON.parse(cityVal);
-      lat = coords.lat;
-      lon = coords.lon;
-      timeZone = coords.tz || 'UTC';
-    }
 
     // Julian Day from birth location's local time converted to UTC
     const utcDate = localToUTC(year, month, day, hour, minute, timeZone);
@@ -214,7 +266,8 @@ async function calculateChart() {
     const planetData = {};
     const planetPositions = {};
     for (const [pName, pId] of Object.entries(PLANET_IDS)) {
-      const pos = swe.calculatePosition(jd, pId, CalculationFlagSpeed);
+      let pos;
+      try { pos = swe.calculatePosition(jd, pId, CalculationFlagSpeed); } catch (e) { if (pName === 'Chiron') continue; throw e; }
       planetPositions[pName] = pos;
       planetData[pName] = {
         deg: pos.longitude,
@@ -241,10 +294,23 @@ async function calculateChart() {
     // Aspects
     const aspects = getAspects(planetPositions);
 
-    renderResults(name, planetData, cusps, ascendant, mc, aspects);
+    // Bez vremena rođenja: Mesec tog dana može da promeni znak, pa proveri početak i kraj dana.
+    let moonOther = null;
+    if (noTime) {
+      const at = function (h, m) {
+        return signIndex(swe.calculatePosition(swe.dateToJulianDay(localToUTC(year, month, day, h, m, timeZone)), PLANET_IDS.Moon, CalculationFlagSpeed).longitude);
+      };
+      const first = at(0, 0), last = at(23, 59);
+      if (first !== last) moonOther = [first, last];
+    }
+
+    renderResults(input, planetData, cusps, ascendant, mc, aspects, moonOther);
   } catch (err) {
     console.error(err);
-    alert('Greška pri izračunavanju. Proverite podatke i pokušajte ponovo.');
+    setError('calc', 'Izračun nije uspeo. Proveri internet vezu i pokušaj ponovo.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Izračunaj moju kartu';
   }
 }
 
@@ -286,114 +352,92 @@ function getAspects(planetPositions) {
   return aspects;
 }
 
-function renderResults(name, planetData, cusps, ascendant, mc, aspects) {
-  document.getElementById('res-name').textContent = name;
+function row(name, value) {
+  return '<div class="planet-item"><div class="name">' + name + '</div><div class="value">' + value + '</div></div>';
+}
 
-  document.getElementById('res-sun').textContent =
-    `${getZodiac(planetData.Sun.deg)} (${planetData.Sun.sign})`;
-  document.getElementById('res-moon').textContent =
-    `${getZodiac(planetData.Moon.deg)} (${planetData.Moon.sign})`;
-  document.getElementById('res-asc').textContent = getZodiac(ascendant);
-  document.getElementById('res-mc').textContent = getZodiac(mc);
-  const fortuneEl = document.getElementById('res-fortune');
-  if (fortuneEl) fortuneEl.textContent = getZodiac(planetData.Fortune.deg);
+function big(label, title, text) {
+  return '<article class="big3-card"><p class="big3-label">' + label + '</p><h3>' + title + '</h3><p>' + text + '</p></article>';
+}
 
-  // Planet grid
-  const planetsGrid = document.getElementById('planets-grid');
-  planetsGrid.innerHTML = '';
-  const planetOrder = ['Sun','Moon','Mercury','Venus','Mars','Jupiter','Saturn','Uranus','Neptune','Pluto','MeanNode','MeanApogee','Fortune'];
-  for (const key of planetOrder) {
-    const data = planetData[key];
-    if (!data) continue;
-    const div = document.createElement('div');
-    div.className = 'planet-item';
-    const retro = data.retrograde ? ' ℞' : '';
-    div.innerHTML = `
-      <div class="name">${planetNames[key] || key}</div>
-      <div class="value">${getZodiac(data.deg)}${retro}</div>
-    `;
-    planetsGrid.appendChild(div);
+function renderResults(input, planetData, cusps, ascendant, mc, aspects, moonOther) {
+  const noTime = input.noTime;
+  const sunI = signIndex(planetData.Sun.deg), moonI = signIndex(planetData.Moon.deg), ascI = signIndex(ascendant);
+
+  $('res-sub').textContent = input.day + '. ' + MONTHS[input.month - 1] + ' ' + input.year + '.' +
+    (noTime ? '' : ' u ' + pad(input.hour) + ':' + pad(input.minute)) + ', ' + input.place.name;
+
+  // 1. Tri najvažnije stvari, rečima
+  let html = big('Ono što te pokreće', 'Sunce u ' + signsIn[sunI], sunText[sunI]);
+  html += moonOther
+    ? big('Kako osećaš', 'Mesec u ' + signsIn[moonOther[0]] + ' ili ' + signsIn[moonOther[1]], 'Tog dana je Mesec prešao iz jednog znaka u drugi. Bez vremena rođenja ne može da se kaže koji je tvoj.')
+    : big('Kako osećaš', 'Mesec u ' + signsIn[moonI], moonText[moonI]);
+  html += noTime
+    ? big('Kako te drugi vide', 'Podznak: treba vreme', 'Podznak se menja otprilike na svaka dva sata. Vreme rođenja piše u izvodu iz matične knjige rođenih ili na otpusnoj listi iz porodilišta.')
+    : big('Kako te drugi vide', 'Podznak ' + zodiacSigns[ascI], ascText[ascI]);
+  $('big3').innerHTML = html;
+
+  // 2. Detalji, zatvoreni dok ih neko ne otvori
+  const order = ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto', 'Chiron', 'MeanNode', 'MeanApogee'];
+  if (!noTime) order.push('Fortune');
+  $('planets-grid').innerHTML = order.filter(function (k) { return planetData[k]; }).map(function (k) {
+    const d = planetData[k];
+    return row(planetNames[k] || k, getZodiac(d.deg) + (d.retrograde ? ' <abbr title="retrogradno: planeta sa Zemlje deluje kao da ide unazad">℞</abbr>' : ''));
+  }).join('');
+
+  $('houses-details').hidden = noTime;
+  if (!noTime) {
+    $('houses-grid').innerHTML = cusps.map(function (c, i) { return row((i + 1) + '. kuća: ' + houseTopics[i], getZodiac(c)); }).join('') +
+      row('MC, vrh karte: poziv i ugled', getZodiac(mc));
   }
 
-  // House grid
-  const housesGrid = document.getElementById('houses-grid');
-  housesGrid.innerHTML = '';
-  cusps.forEach((cusp, idx) => {
-    const div = document.createElement('div');
-    div.className = 'planet-item';
-    div.innerHTML = `
-      <div class="name">Kuća ${idx + 1}</div>
-      <div class="value">${getZodiac(cusp)}</div>
-    `;
-    housesGrid.appendChild(div);
-  });
-
-  // Aspects
-  const aspectsGrid = document.getElementById('aspects-grid');
-  if (aspectsGrid) {
-    aspectsGrid.innerHTML = '';
-    if (aspects.length === 0) {
-      aspectsGrid.innerHTML = '<p style="color:var(--text-muted)">Nema zabeleženih glavnih aspekata.</p>';
-    } else {
-      const typeOrder = ['conjunction', 'opposition', 'trine', 'square', 'sextile'];
-      const byType = {};
-      aspects.forEach(a => {
-        if (!byType[a.type]) byType[a.type] = [];
-        byType[a.type].push(a);
-      });
-      typeOrder.forEach(type => {
-        if (!byType[type]) return;
-        byType[type].forEach(a => {
-          const div = document.createElement('div');
-          div.className = 'aspect-item';
-          const p1 = planetNames[a.planet1] || a.planet1;
-          const p2 = planetNames[a.planet2] || a.planet2;
-          const s1 = planetData[a.planet1]?.sign || '';
-          const s2 = planetData[a.planet2]?.sign || '';
-          const sym = aspectSymbols[type] || '◆';
-          const orb = a.orb !== undefined ? `±${a.orb.toFixed(1)}°` : '';
-          div.innerHTML = `
-            <div class="aspect-symbol">${sym}</div>
-            <div class="aspect-info">
-              <div class="aspect-planets">${p1} <span style="color:var(--text-muted)">u ${s1}</span> &nbsp;×&nbsp; ${p2} <span style="color:var(--text-muted)">u ${s2}</span></div>
-              <div class="aspect-type">${aspectNames[type] || type}</div>
-            </div>
-            <div class="aspect-orb">${orb}</div>
-          `;
-          aspectsGrid.appendChild(div);
-        });
-      });
-    }
-  }
+  const shown = aspects
+    // Mesec za dan pređe oko 13 stepeni, pa bez vremena njegovi aspekti nisu pouzdani.
+    .filter(function (a) { return !noTime || (a.planet1 !== 'Moon' && a.planet2 !== 'Moon'); })
+    .sort(function (a, b) { return a.orb - b.orb; });
+  $('aspects-count').textContent = shown.length;
+  $('aspects-grid').innerHTML = shown.map(function (a) {
+    const side = function (k) { return (planetNames[k] || k) + ' <span>u ' + signsIn[signIndex(planetData[k].deg)] + '</span>'; };
+    return '<div class="aspect-item"><div class="aspect-symbol" aria-hidden="true">' + (aspectSymbols[a.type] || '') + '</div>' +
+      '<div class="aspect-info"><div class="aspect-planets">' + side(a.planet1) + ' i ' + side(a.planet2) + '</div>' +
+      '<div class="aspect-type">' + (aspectNames[a.type] || a.type) + ': ' + aspectMeaning[a.type] + '</div></div></div>';
+  }).join('');
 
   // AstroChart
   if (typeof renderChartWithAstroChart === 'function') {
-    const data = { planets: {}, cusps, fortune: planetData.Fortune?.deg };
+    const data = { planets: {}, cusps };
     const acPlanetMap = {
       Sun: 'Sun', Moon: 'Moon', Mercury: 'Mercury', Venus: 'Venus',
       Mars: 'Mars', Jupiter: 'Jupiter', Saturn: 'Saturn',
       Uranus: 'Uranus', Neptune: 'Neptune', Pluto: 'Pluto',
       Chiron: 'Chiron', MeanNode: 'NNode', MeanApogee: 'Lilith',
     };
-    const degreeTexts = {};
     for (const [key, pos] of Object.entries(planetData)) {
       const acKey = acPlanetMap[key];
       if (!acKey) continue;
-      if (pos.retrograde) {
-        data.planets[acKey] = [pos.deg, -1];
-      } else {
-        data.planets[acKey] = [pos.deg];
-      }
-      const deg = pos.deg % 30;
-      const d = Math.floor(deg);
-      const m = Math.floor((deg % 1) * 60);
-      degreeTexts[Math.round(deg)] = `${d}°${m.toString().padStart(2, '0')}'`;
+      data.planets[acKey] = pos.retrograde ? [pos.deg, -1] : [pos.deg];
     }
-    renderChartWithAstroChart(data, 'chart-visual', degreeTexts);
+    if (noTime) { data.noTime = true; data.cusps = [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330]; }
+    renderChartWithAstroChart(data, 'chart-visual');
   }
 
-  document.getElementById('results').style.display = 'block';
-  document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+  // Podaci za poruku i za formu na strani Kontakt. Ostaju u ovom browseru.
+  window.a7chart = {
+    date: input.day + '.' + input.month + '.' + input.year + '.',
+    time: noTime ? '' : pad(input.hour) + ':' + pad(input.minute),
+    noTime: noTime,
+    city: input.place.name,
+    sun: zodiacSigns[sunI],
+    moon: moonOther ? '' : zodiacSigns[moonI],
+    asc: noTime ? '' : zodiacSigns[ascI]
+  };
+  try { sessionStorage.setItem('a7_birth', JSON.stringify(window.a7chart)); } catch (e) {}
+
+  const results = $('results');
+  results.style.display = 'block';
+  document.dispatchEvent(new CustomEvent('a7chart'));
+  results.focus({ preventScroll: true });
+  results.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 init();
