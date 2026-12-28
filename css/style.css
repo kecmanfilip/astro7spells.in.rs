@@ -405,3 +405,9 @@ main section.lift { margin-top: -84px; }
 .read .cta-box h2, .read .cta-box h3 { font-size: 1.8rem; margin: 0 0 10px; }
 @media (max-width: 768px) { body { padding-bottom: 0 !important; } footer { padding-bottom: 110px; } }
 @media (max-width: 640px) { .hero .hero-btns { margin-bottom: 30px; } .hero.home .hero-btns { margin-bottom: 0; } .read .cta-box { padding: 30px 22px 130px; } .read .cta-box::after { right: -80px; } }
+
+/* spisak: ime levo, opis desno; na telefonu jedno ispod drugog */
+.read ul.rows { list-style: none; margin: 0 0 2rem; padding: 0; }
+.read ul.rows li { display: grid; grid-template-columns: 11rem 1fr; gap: .25rem 1.5rem; margin: 0; padding: .9rem 0; border-top: 1px solid var(--line, #e6e0e6); }
+.read ul.rows li:last-child { border-bottom: 1px solid var(--line, #e6e0e6); }
+@media (max-width: 640px) { .read ul.rows li { grid-template-columns: 1fr; } }

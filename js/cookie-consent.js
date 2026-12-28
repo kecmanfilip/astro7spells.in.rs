@@ -19,7 +19,7 @@
     <div class="cookie-inner">
       <div class="cookie-text">
         <strong>Koristimo kolačiće</strong>
-        <p>Koristimo neophodne i anonimne analitičke kolačiće za bolje funkcionisanje sajta. Više informacija u našoj <a href="/privacy-policy.html">Politici privatnosti</a>.</p>
+        <p>Neophodni kolačići služe da sajt radi, a analitički, koji su anonimni, da vidimo kako se koristi. Više o tome piše u <a href="/privacy-policy.html">politici privatnosti</a>.</p>
       </div>
       <div class="cookie-btns">
         <button id="cookie-accept" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.9rem;">Prihvatam</button>

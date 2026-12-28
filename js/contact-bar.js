@@ -15,7 +15,7 @@
   var SEEN_KEY = 'a7_wa_seen';
   var GREETING = 'Zdravo! Zanima te šta kaže tvoja natalna karta? Izaberi pitanje i otvoriće se WhatsApp sa već napisanom porukom.';
   var TOPICS = [
-    { label: 'Koji paket je za mene?', message: 'Zdravo Snežana, zanima me tumačenje natalne karte. Koji paket je najbolji za mene?' },
+    { label: 'Koji razgovor je za mene?', message: 'Zdravo Snežana, zanima me tumačenje natalne karte. Koji razgovor je najbolji za mene?' },
     { label: 'Želim da zakažem tumačenje', message: 'Zdravo Snežana, želim da zakažem tumačenje natalne karte.' },
     { label: 'Zanima me poklon vaučer', message: 'Zdravo Snežana, zanima me poklon vaučer za tumačenje natalne karte.' },
     { label: 'Imam drugo pitanje', message: 'Zdravo Snežana, imam jedno pitanje.' }

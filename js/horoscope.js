@@ -307,7 +307,7 @@ async function calculateChart() {
     renderResults(input, planetData, cusps, ascendant, mc, aspects, moonOther);
   } catch (err) {
     console.error(err);
-    setError('calc', 'Izračun nije uspeo. Proveri internet vezu i pokušaj ponovo.');
+    setError('calc', 'Izračunavanje nije uspelo. Proveri internet vezu i pokušaj ponovo.');
   } finally {
     btn.disabled = false;
     btn.textContent = 'Izračunaj moju kartu';

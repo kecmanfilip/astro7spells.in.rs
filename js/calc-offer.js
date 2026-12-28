@@ -11,7 +11,7 @@
 
   document.addEventListener('a7chart', function () {
     var b = window.a7chart || {};
-    var parts = ['datum rođenja ' + b.date, b.time ? 'vreme ' + b.time : 'vreme ne znam', 'mesto ' + b.city];
+    var parts = ['datum rođenja ' + b.date, b.time ? 'vreme ' + b.time : 'ne znam vreme', 'mesto ' + b.city];
     var msg = 'Zdravo, zanima me razgovor o mojoj natalnoj karti. Moji podaci: ' + parts.join(', ') + '.';
     document.getElementById('offer-wa').href = 'https://wa.me/' + PHONE.replace('+', '') + '?text=' + encodeURIComponent(msg);
     document.getElementById('offer-viber').href = 'viber://chat?number=' + encodeURIComponent(PHONE) + '&draft=' + encodeURIComponent(msg);
