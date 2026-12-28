@@ -1,7 +1,8 @@
 /* ===== Astro7Spells - Kontakt traka i WhatsApp prozorčić =====
  * Telefon (do 768px): stalna traka na dnu ekrana (Pozovi, Viber, WhatsApp).
  * Računar: okruglo WhatsApp dugme dole desno.
- * Na oba: prozorčić sa ponuđenim pitanjima koji se jednom po poseti sam otvori.
+ * Na oba: prozorčić sa ponuđenim pitanjima koji se jednom po poseti sam otvori
+ * (računar posle 5 sekundi, telefon tek kad se prelista pola strane).
  * Klikove beleži analytics.js (click_phone, click_messenger).
  */
 (function () {
@@ -153,8 +154,17 @@
         return r.height > 0 && r.top < window.innerHeight && r.bottom > 0;
       });
     }
+    // Na telefonu prozorčić čeka da čovek prelista pola strane, da ne prekrije glavna dugmad.
+    function halfway() {
+      var room = document.documentElement.scrollHeight - window.innerHeight;
+      return room > 0 && window.scrollY >= room / 2;
+    }
     function tryAuto() {
       if (seen) return;
+      if (phone.matches && !halfway()) {
+        window.addEventListener('scroll', tryAuto, { passive: true, once: true });
+        return;
+      }
       if (busy()) { window.setTimeout(tryAuto, 1500); return; }
       open(true);
     }
