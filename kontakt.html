@@ -176,6 +176,7 @@
   </footer>
 
   <script src="js/phone-check.js"></script>
+  <script src="js/izvor.js"></script>
   <script src="js/analytics.js"></script>
   <script src="js/contact-bar.js"></script>
   <script src="js/cookie-consent.js"></script>
@@ -219,6 +220,8 @@
       // Prazna neobavezna polja ne šaljemo, da mejl sa upitom bude pregledan
       const data0 = new FormData(form);
       Array.from(data0.keys()).forEach(function (k) { if (data0.get(k) === '') data0.delete(k); });
+      if (window.a7izvor) window.a7izvor(data0);
+      if (params.get('iz') === 'kalkulator') data0.set('preko_besplatne_karte', 'da');
 
       try {
         const response = await fetch(form.action, {
